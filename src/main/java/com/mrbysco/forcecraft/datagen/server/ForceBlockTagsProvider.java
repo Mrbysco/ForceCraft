@@ -66,6 +66,11 @@ public class ForceBlockTagsProvider extends BlockTagsProvider {
 				Blocks.PODZOL.builtInRegistryHolder().key()
 		);
 		this.tag(ForceTags.Blocks.ENDERTOT_HOLDABLE).addTags(BlockTags.STAIRS, BlockTags.SLABS);
+		this.tag(ForceTags.Blocks.MINEABLE_WITH_MITTS).addTags(
+				BlockTags.MINEABLE_WITH_SHOVEL,
+				BlockTags.MINEABLE_WITH_AXE,
+				BlockTags.MINEABLE_WITH_PICKAXE
+		).add(Blocks.COBWEB);
 
 		this.tag(BlockTags.NEEDS_IRON_TOOL).add(
 				ForceRegistry.POWER_ORE.key(),
