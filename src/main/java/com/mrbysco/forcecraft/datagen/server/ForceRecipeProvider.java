@@ -21,6 +21,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -82,6 +83,30 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.unlockedBy("has_force_nugget", this.has(ForceRegistry.FORCE_NUGGET))
 				.save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.parse("forcecraft:force_ingot_from_nuggets")));
 
+		shaped(RecipeCategory.TOOLS, ForceRegistry.FORCE_PACK.get())
+				.pattern("FLF")
+				.pattern("LCL")
+				.pattern("FLF")
+				.define('F', ForceTags.Items.INGOTS_FORCE)
+				.define('L', Tags.Items.LEATHERS)
+				.define('C', ItemTags.PLANKS)
+				.unlockedBy("has_force_ingot", has(ForceTags.Items.INGOTS_FORCE))
+				.unlockedBy("has_leather", has(Tags.Items.LEATHERS))
+				.unlockedBy("has_planks", has(ItemTags.PLANKS))
+				.save(output);
+
+		shaped(RecipeCategory.MISC, ForceRegistry.FORCE_PACK_UPGRADE.get())
+				.pattern("WLW")
+				.pattern("LIL")
+				.pattern("WLW")
+				.define('I', ForceTags.Items.INGOTS_FORCE)
+				.define('L', Tags.Items.LEATHERS)
+				.define('W', ItemTags.WOOL)
+				.unlockedBy("has_force_ingot", has(ForceTags.Items.INGOTS_FORCE))
+				.unlockedBy("has_leather", has(Tags.Items.LEATHERS))
+				.unlockedBy("has_wool", has(ItemTags.WOOL))
+				.save(output);
+
 		SimpleCookingRecipeBuilder.smelting(tag(ForceTags.BlockItems.FORCE_LOGS.item()), RecipeCategory.MISC, CookingBookCategory.MISC,
 						ForceRegistry.GOLDEN_POWER_SOURCE.get(), 0.15F, 200)
 				.unlockedBy("has_force_logs", has(ForceTags.BlockItems.FORCE_LOGS.item()))
@@ -118,14 +143,16 @@ public class ForceRecipeProvider extends RecipeProvider {
 						.unlockedBy("has_dye", has(tag))
 						.save(output);
 			} else {
-				shaped(RecipeCategory.MISC, reg.getTorchItem(), 6)
-						.pattern("G")
-						.pattern("S")
-						.define('G', ForceRegistry.GOLDEN_POWER_SOURCE)
-						.define('S', ForceRegistry.FORCE_STICK)
-						.unlockedBy("has_golden_power_source", this.has(ForceRegistry.GOLDEN_POWER_SOURCE))
-						.unlockedBy("has_stick", this.has(ForceRegistry.FORCE_STICK))
-						.save(this.output);
+				if (!reg.isSpecialTorch()) {
+					shaped(RecipeCategory.MISC, reg.getTorchItem(), 4)
+							.pattern("G")
+							.pattern("S")
+							.define('G', ForceRegistry.GOLDEN_POWER_SOURCE)
+							.define('S', ForceRegistry.FORCE_STICK)
+							.unlockedBy("has_golden_power_source", this.has(ForceRegistry.GOLDEN_POWER_SOURCE))
+							.unlockedBy("has_stick", this.has(ForceRegistry.FORCE_STICK))
+							.save(this.output);
+				}
 			}
 		}
 
