@@ -70,7 +70,7 @@ public class ForceBlockTagsProvider extends BlockTagsProvider {
 				BlockTags.MINEABLE_WITH_SHOVEL,
 				BlockTags.MINEABLE_WITH_AXE,
 				BlockTags.MINEABLE_WITH_PICKAXE
-		).add(Blocks.COBWEB);
+		).add(Blocks.COBWEB.builtInRegistryHolder().key());
 
 		this.tag(BlockTags.NEEDS_IRON_TOOL).add(
 				ForceRegistry.POWER_ORE.key(),
