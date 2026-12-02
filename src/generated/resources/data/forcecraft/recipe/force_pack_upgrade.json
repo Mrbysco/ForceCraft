@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "#c:ingots/force",
+    "L": "#c:leathers",
+    "W": "#minecraft:wool"
+  },
+  "pattern": [
+    "WLW",
+    "LIL",
+    "WLW"
+  ],
+  "result": {
+    "id": "forcecraft:force_pack_upgrade"
+  }
+}
