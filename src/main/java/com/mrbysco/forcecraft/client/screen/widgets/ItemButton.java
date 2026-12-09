@@ -26,7 +26,7 @@ public class ItemButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		graphics.item(this.buttonStack, this.getX(), this.getY());
 		graphics.itemDecorations(minecraft.font, this.buttonStack, this.getX(), this.getY());

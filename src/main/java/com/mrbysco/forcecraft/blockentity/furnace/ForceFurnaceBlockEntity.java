@@ -147,7 +147,7 @@ public class ForceFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
 				entity.cookingTimer = 0;
 			}
 		} else if (entity.cookingTimer > 0) {
-			entity.cookingTimer = Mth.clamp(entity.cookingTimer - 2, 0, entity.cookingTotalTime);
+			entity.cookingTimer = Math.clamp(entity.cookingTimer - 2, 0, entity.cookingTotalTime);
 		}
 
 		if (wasLit != isLit) {

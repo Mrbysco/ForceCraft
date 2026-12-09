@@ -1,5 +1,6 @@
 package com.mrbysco.forcecraft.menu.slot;
 
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -10,8 +11,8 @@ import org.jetbrains.annotations.NotNull;
 
 public class ThrottleSlot extends ResourceHandlerSlot {
 
-	public ThrottleSlot(ItemStacksResourceHandler handler, int index, int posX, int posY) {
-		super(handler, handler::set, index, posX, posY);
+	public ThrottleSlot(ItemStacksResourceHandler handler, int index, int posX, int posY, Slot.Section section) {
+		super(handler, handler::set, index, posX, posY, section);
 	}
 
 	@Override

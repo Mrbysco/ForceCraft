@@ -18,8 +18,7 @@ public class ForceFluidTagsProvider extends FluidTagsProvider {
 	protected void addTags(HolderLookup.Provider registries) {
 		this.tag(ForceTags.Fluids.BIOFUEL);
 		this.tag(ForceTags.Fluids.FORCE).add(
-				ForceFluids.FORCE_FLUID_SOURCE.key(),
-				ForceFluids.FORCE_FLUID_FLOWING.key()
+				ForceFluids.FORCE_FLUID.key()
 		);
 		this.tag(ForceTags.Fluids.FUEL);
 	}

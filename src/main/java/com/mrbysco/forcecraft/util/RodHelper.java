@@ -13,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -48,7 +47,7 @@ public class RodHelper {
 			return applyCappedEffect(livingEntity, MobEffects.NIGHT_VISION, 0, 60 * 20, 180 * 20);
 		}
 		if (stack.has(ForceComponents.SPEED)) {
-			int speedLevel = Mth.clamp(stack.getOrDefault(ForceComponents.SPEED, 1), 1, SPEED_BUFFS.length);
+			int speedLevel = Math.clamp(stack.getOrDefault(ForceComponents.SPEED, 1), 1, SPEED_BUFFS.length);
 			int[] amplifiers = SPEED_BUFFS[speedLevel - 1];
 			int ticks = 8 * 20;
 			int maxTicks = 36 * 20;

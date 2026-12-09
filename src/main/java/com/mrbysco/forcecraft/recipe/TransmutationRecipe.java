@@ -12,7 +12,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ExperienceBottleItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -108,7 +107,7 @@ public class TransmutationRecipe extends NormalCraftingRecipe {
 					for (Map.Entry<Holder<Enchantment>, Integer> entry : enchantments.entrySet()) {
 						amount += entry.getValue();
 					}
-					resultStack.setCount(Mth.clamp(amount, 1, 64));
+					resultStack.setCount(Math.clamp(amount, 1, 64));
 				}
 			}
 		}

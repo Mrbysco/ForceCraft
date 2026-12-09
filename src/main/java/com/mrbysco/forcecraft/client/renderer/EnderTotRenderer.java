@@ -24,7 +24,7 @@ public class EnderTotRenderer extends MobRenderer<EnderTot, EnderTotRenderState,
 	private final BlockModelResolver blockModelResolver;
 
 	public EnderTotRenderer(EntityRendererProvider.Context context) {
-		super(context, new EnderTotModel(context.bakeLayer(ClientHandler.ENDERTOT)), 0.5F);
+		super(context, new EnderTotModel(context.bakeLayer(ClientHandler.ENDERTOT_LAYER)), 0.5F);
 		this.blockModelResolver = context.getBlockModelResolver();
 		this.addLayer(new EnderTotEyesLayer(this));
 		this.addLayer(new EnderTotCarriedBlockLayer(this));

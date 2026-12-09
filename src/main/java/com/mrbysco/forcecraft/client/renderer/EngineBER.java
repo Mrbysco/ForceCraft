@@ -33,7 +33,7 @@ public class EngineBER implements BlockEntityRenderer<ForceEngineBlockEntity, Fo
 	private final ModelPart extension;
 
 	public EngineBER(BlockEntityRendererProvider.Context context) {
-		ModelPart root = context.bakeLayer(ClientHandler.ENGINE);
+		ModelPart root = context.bakeLayer(ClientHandler.ENGINE_LAYER);
 
 		this.piston = root.getChild("piston");
 		this.extension = root.getChild("extension");

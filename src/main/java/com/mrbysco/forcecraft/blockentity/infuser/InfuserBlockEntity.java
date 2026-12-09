@@ -20,6 +20,7 @@ import com.mrbysco.forcecraft.util.SpecialUsers;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -321,7 +322,7 @@ public class InfuserBlockEntity extends BlockEntity implements MenuProvider {
 		ItemResource gem = handler.getResource(SLOT_GEM);
 		if (!gem.is(ForceRegistry.FORCE_GEM.get())) return;
 
-		FluidStack force = new FluidStack(ForceFluids.FORCE_FLUID_SOURCE.get(), FLUID_PER_GEM);
+		FluidStack force = new FluidStack(ForceFluids.FORCE_FLUID.get(), FLUID_PER_GEM);
 		try (Transaction tx = Transaction.openRoot()) {
 			if (tank.insert(0, FluidResource.of(force), force.amount(), tx) == force.amount()
 					&& handler.extract(SLOT_GEM, gem, 1, tx) == 1) {
@@ -538,10 +539,10 @@ public class InfuserBlockEntity extends BlockEntity implements MenuProvider {
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		CompoundTag tag = new CompoundTag();
 		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(ForceCraft.LOGGER)) {
-			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, lookupProvider);
+			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, registries);
 			this.saveAdditional(output);
 			tag.merge(output.buildResult());
 		}

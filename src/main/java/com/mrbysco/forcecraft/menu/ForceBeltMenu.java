@@ -53,7 +53,7 @@ public class ForceBeltMenu extends AbstractContainerMenu {
 		}
 		if (itemHandler != null) {
 			for (int k = 0; k < 8; ++k) {
-				this.addSlot(new BeltSlot(itemHandler, itemHandler::set, k, xPosC + k * 18, yPosC));
+				this.addSlot(new BeltSlot(itemHandler, itemHandler::set, k, xPosC + k * 18, yPosC, Slot.Section.CONTAINER));
 			}
 
 			//Player Inventory
@@ -62,12 +62,12 @@ public class ForceBeltMenu extends AbstractContainerMenu {
 
 			for (int y = 0; y < 3; ++y) {
 				for (int x = 0; x < 9; ++x) {
-					this.addSlot(new Slot(playerInventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+					this.addSlot(new Slot(playerInventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 				}
 			}
 
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventory, x, xPos + x * 18, yPos + 58));
+				this.addSlot(new Slot(playerInventory, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 			}
 		} else {
 			playerInventory.player.closeContainer();

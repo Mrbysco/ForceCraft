@@ -9,13 +9,13 @@ import com.mrbysco.forcecraft.menu.InfuserMenu;
 import com.mrbysco.forcecraft.registry.ForceComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -157,29 +157,29 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		super.containerTick();
 
 		boolean flag = getMenu().isValidRecipe();
-		if (buttonInfuse.visible != flag) {
-			buttonInfuse.visible = flag;
+		if (buttonInfuse.isVisible() != flag) {
+			buttonInfuse.setVisible(flag);
 		}
 
 		boolean flag2 = !menu.getBlockEntity().getBookInSlot().isEmpty();
-		if (buttonGuide.visible != flag2) {
-			buttonGuide.visible = flag2;
+		if (buttonGuide.isVisible() != flag2) {
+			buttonGuide.setVisible(flag2);
 		}
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		if (guideShown) {
-			graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, this.leftPos - 20, this.topPos + 20, 0, 0, 207, 167, 256, 256);
+			graphics.blit(GuiPipeline.TEXTURED, INFO, this.leftPos - 20, this.topPos + 20, 0, 0, 207, 167, 256, 256);
 
-			buttonGuideLeft.extractRenderState(graphics, mouseX, mouseY, partialTick);
-			buttonGuideRight.extractRenderState(graphics, mouseX, mouseY, partialTick);
-			buttonGuideClose.extractRenderState(graphics, mouseX, mouseY, partialTick);
+			buttonGuideLeft.extractRenderState(graphics);
+			buttonGuideRight.extractRenderState(graphics);
+			buttonGuideClose.extractRenderState(graphics);
 
 			for (int i = 0; i < ENTRIES_PER_PAGE; i++) {
 				int offset = i * 23;
-				graphics.blit(RenderPipelines.GUI_TEXTURED, INFO, this.leftPos - 7 + offset, this.topPos + 154, i == selectedEntry ? 45 : 13, 173, 22, 22, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, INFO, this.leftPos - 7 + offset, this.topPos + 154, i == selectedEntry ? 45 : 13, 173, 22, 22, 256, 256);
 
 				int index = guidePage * ENTRIES_PER_PAGE + i;
 				if (index >= guideEntries.size()) continue;
@@ -204,18 +204,18 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 			}
 			graphics.text(minecraft.font, header, this.leftPos, this.topPos + 28, ARGB.opaque(5592405), false);
 		}
-		extractTooltip(graphics, mouseX, mouseY);
+//		extractTooltip(graphics, mouseX, mouseY);
 	}
 
-	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		if (guideShown) return;
-		super.extractTooltip(graphics, mouseX, mouseY);
-	}
+//	@Override
+//	protected void extractTooltip(GuiGraphicsExtractor graphics) {
+//		if (guideShown) return;
+//		super.extractTooltip(graphics);
+//	}
 
 	@Override
-	protected void extractSlots(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractSlots(graphics, mouseX, mouseY);
+	protected void extractSlots(GuiGraphicsExtractor graphics) {
+		super.extractSlots(graphics);
 		for (Slot slot : this.menu.slots) {
 			if (slot instanceof InfuserMenu.UnlockableSlot unlockableSlot && unlockableSlot.isLocked()) {
 				graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, ARGB.color(100, 0, 0, 0));
@@ -246,9 +246,9 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		this.extractFluidBar(graphics);
 		this.extractEnergyBar(graphics);
@@ -256,7 +256,9 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		InfuserBlockEntity blockEntity = menu.getBlockEntity();
 
 		if (guideShown) {
@@ -342,7 +344,7 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		float tankPercentage = RenderHelper.getTankPercentage(be.getFluidAmount(), 50000);
 		RenderHelper.extractFluidTankInGUI(graphics, fluidStack, leftPos + 8, topPos + 41, tankPercentage, 82);
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + 8, topPos + 41, 188, 26, 16, 82, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + 8, topPos + 41, 188, 26, 16, 82, 256, 256);
 	}
 
 	private void extractEnergyBar(GuiGraphicsExtractor guiGraphics) {
@@ -360,7 +362,7 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		int offset = height - filled;
 
 		if (filled > 0) {
-			guiGraphics.blit(RenderPipelines.GUI_TEXTURED, ENERGY, leftPos + 156, topPos + 13 + offset,
+			guiGraphics.blit(GuiPipeline.TEXTURED, ENERGY, leftPos + 156, topPos + 13 + offset,
 					0, offset,
 					width, filled,
 					width, filled, 256, 256);

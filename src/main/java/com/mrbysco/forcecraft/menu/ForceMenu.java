@@ -47,10 +47,10 @@ public class ForceMenu extends AbstractContainerMenu {
 		}
 
 		if (forceInventory instanceof ForceStackHandler accessItemHandler) {
-			this.addSlot(new ResourceHandlerSlot(accessItemHandler, accessItemHandler.indexModifier(heldStack), 0, 98, 40));
+			this.addSlot(new ResourceHandlerSlot(accessItemHandler, accessItemHandler.indexModifier(heldStack), 0, 98, 40, Slot.Section.CONTAINER));
 		} else {
 			ForceStackHandler tempInv = new ForceStackHandler(ItemAccess.forStack(heldStack), heldStack);
-			this.addSlot(new ResourceHandlerSlot(tempInv, tempInv.indexModifier(heldStack), 0, 98, 40));
+			this.addSlot(new ResourceHandlerSlot(tempInv, tempInv.indexModifier(heldStack), 0, 98, 40, Slot.Section.CONTAINER));
 		}
 
 		//Player Inventory
@@ -59,12 +59,12 @@ public class ForceMenu extends AbstractContainerMenu {
 
 		for (int y = 0; y < 3; ++y) {
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new Slot(playerInventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(playerInventory, x, xPos + x * 18, yPos + 58));
+			this.addSlot(new Slot(playerInventory, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 		}
 	}
 

@@ -6,8 +6,8 @@ import com.mrbysco.forcecraft.client.util.RenderHelper;
 import com.mrbysco.forcecraft.menu.ForceEngineMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -29,22 +29,23 @@ public class ForceEngineScreen extends AbstractContainerScreen<ForceEngineMenu> 
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-		extractTooltip(graphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
 		extractFuelTank(graphics);
 		extractThrottleTank(graphics);
 	}
 
 	@Override
-	protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+	protected void extractLabels(GuiGraphicsExtractor graphics) {
+		int mouseX = graphics.mouseX();
+		int mouseY = graphics.mouseY();
 		ForceEngineBlockEntity blockEntity = getMenu().getBlockEntity();
 		if (isHovering(66, 11, 16, 58, mouseX, mouseY)) {
 			List<Component> text = new ArrayList<>();
@@ -56,7 +57,7 @@ public class ForceEngineScreen extends AbstractContainerScreen<ForceEngineMenu> 
 						.withStyle(ChatFormatting.GOLD));
 			}
 
-			guiGraphics.setComponentTooltipForNextFrame(font, text, mouseX, mouseY);
+			graphics.setComponentTooltipForNextFrame(font, text, mouseX, mouseY);
 		}
 
 		if (isHovering(94, 11, 16, 58, mouseX, mouseY)) {
@@ -69,7 +70,7 @@ public class ForceEngineScreen extends AbstractContainerScreen<ForceEngineMenu> 
 						.withStyle(ChatFormatting.GOLD));
 			}
 
-			guiGraphics.setComponentTooltipForNextFrame(font, text, mouseX, mouseY);
+			graphics.setComponentTooltipForNextFrame(font, text, mouseX, mouseY);
 		}
 	}
 
@@ -82,7 +83,7 @@ public class ForceEngineScreen extends AbstractContainerScreen<ForceEngineMenu> 
 		float tankPercentage = RenderHelper.getTankPercentage(tank.getAmountAsInt(0), 10000);
 		RenderHelper.extractFluidTankInGUI(graphics, fluidStack, leftPos + 66, topPos + 11, tankPercentage, 58);
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + 66, topPos + 11, 176, 0, 16, 64, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + 66, topPos + 11, 176, 0, 16, 64, 256, 256);
 	}
 
 	private void extractThrottleTank(GuiGraphicsExtractor graphics) {
@@ -94,6 +95,6 @@ public class ForceEngineScreen extends AbstractContainerScreen<ForceEngineMenu> 
 		float tankPercentage = RenderHelper.getTankPercentage(tank.getAmountAsInt(1), 10000);
 		RenderHelper.extractFluidTankInGUI(graphics, fluidStack, leftPos + 94, topPos + 11, tankPercentage, 58);
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + 94, topPos + 11, 176, 0, 16, 64, 256, 256);
+		graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + 94, topPos + 11, 176, 0, 16, 64, 256, 256);
 	}
 }

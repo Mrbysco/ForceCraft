@@ -1,4 +1,4 @@
-// 26.3	2026-11-13T01:02:36.9952925	forcecraft-global/Model Definitions - forcecraft
+// 26.4	2026-12-09T02:07:25.3227287	forcecraft-global/Model Definitions - forcecraft
 f3d4efc950e3905de57ae7440fb1d5fbd49edbb0 assets/forcecraft/blockstates/bane_torch.json
 1bb22a6415eb79f339382c2f95ec0c23f70afe23 assets/forcecraft/blockstates/camo_torch.json
 76bd2dbcbce69e7d8f85ba70103b57ca2cfa6363 assets/forcecraft/blockstates/deepslate_power_ore.json
@@ -233,7 +233,7 @@ e361c942311fdfdc4832729a55670cb4055b56c2 assets/forcecraft/items/force_brick_whi
 72e85f2a52044810ecf4dc8877a6c1aeb619dfb7 assets/forcecraft/items/force_brick_yellow_slab.json
 f3616a389a00b88c4f7ea5b31af42498cf128981 assets/forcecraft/items/force_brick_yellow_stairs.json
 e455e7f685fc502312433c3d945bbae143867668 assets/forcecraft/items/force_brick_yellow_wall.json
-643923709b29bde90964b4edb1c989b5ad10ca8c assets/forcecraft/items/force_bucket.json
+033461c868854b47c0bda3cac7768d9d6665298d assets/forcecraft/items/force_bucket.json
 cf9e04f27f8ffe2e978bc4d38d362d2a5dc0b276 assets/forcecraft/items/force_button.json
 7000638b693d9ca30552cefb4c22d7d9ec515407 assets/forcecraft/items/force_chest.json
 06a1f639246e2c6abba8252673aff68169a6a3b8 assets/forcecraft/items/force_door.json

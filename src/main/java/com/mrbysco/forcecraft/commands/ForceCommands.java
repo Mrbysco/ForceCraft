@@ -11,8 +11,10 @@ import com.mrbysco.forcecraft.registry.ForceRecipes;
 import com.mrbysco.forcecraft.registry.ForceRegistry;
 import com.mrbysco.forcecraft.upgrade.UpgradeBookData;
 import com.mrbysco.forcecraft.upgrade.UpgradeBookTier;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -33,9 +35,9 @@ public class ForceCommands {
 		CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
 
 		final LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("forcecraft");
-		root.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+		root.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("ishard").executes((ctx) -> ForceCommands.isHard(ctx, 7))
-						.then(Commands.argument("tier", IntegerArgumentType.integer(1, 7))
+						.then(Commands.argument("tier", IntegerArgument.integer(1, 7))
 								.executes((ctx) -> ForceCommands.isHard(ctx, IntegerArgumentType.getInteger(ctx, "tier")))
 						)
 				);

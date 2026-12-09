@@ -24,8 +24,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import org.slf4j.Logger;
 
@@ -33,13 +31,12 @@ import org.slf4j.Logger;
 public class ForceCraft {
 	public static final Logger LOGGER = LogUtils.getLogger();
 
-	public ForceCraft(IEventBus eventBus, Dist dist, ModContainer container) {
+	public ForceCraft(IEventBus eventBus, ModContainer container) {
 		container.registerConfig(ModConfig.Type.LOCAL, ForceConfig.commonSpec);
 
 		ForceUpgradeTypes.TYPES.register(eventBus);
 		ForceComponents.COMPONENT_TYPE.register(eventBus);
 		ForceFluids.FLUIDS.register(eventBus);
-		ForceFluids.FLUID_TYPES.register(eventBus);
 		ForceRegistry.BLOCKS.register(eventBus);
 		ForceRegistry.ITEMS.register(eventBus);
 		ForceRegistry.BLOCK_ENTITY_TYPES.register(eventBus);
@@ -60,10 +57,6 @@ public class ForceCraft {
 		eventBus.addListener(this::init);
 
 		NeoForgeMod.enableMilkFluid(); //Enable milk from forge
-
-		if (dist.isClient()) {
-			container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-		}
 	}
 
 	public void init(FMLCommonSetupEvent event) {

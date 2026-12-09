@@ -19,12 +19,12 @@ import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -125,12 +125,12 @@ public class ForcePlankReg {
 	}
 
 	public ForcePlankReg() {
-		setType = BlockSetType.register(new BlockSetType(Reference.modLoc("force").toString(),
+		setType = new BlockSetType(
 				true,
 				true,
 				true,
 				BlockSetType.PressurePlateSensitivity.EVERYTHING,
-				SoundType.WOOD,
+				BlockSoundSets.WOOD,
 				SoundEvents.WOODEN_DOOR_CLOSE,
 				SoundEvents.WOODEN_DOOR_OPEN,
 				SoundEvents.WOODEN_TRAPDOOR_CLOSE,
@@ -138,10 +138,10 @@ public class ForcePlankReg {
 				SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_OFF,
 				SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON,
 				SoundEvents.WOODEN_BUTTON_CLICK_OFF,
-				SoundEvents.WOODEN_BUTTON_CLICK_ON));
-		woodType = WoodType.register(new WoodType(Reference.modLoc("force").toString(), setType));
+				SoundEvents.WOODEN_BUTTON_CLICK_ON);
+		woodType = new WoodType(Reference.modLoc("force").toString(), setType);
 
-		planks = ForceRegistry.BLOCKS.registerSimpleBlock("force_planks", () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava());
+		planks = ForceRegistry.BLOCKS.registerSimpleBlock("force_planks", () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).ignitedByLava());
 		ForceRegistry.ITEMS.registerSimpleBlockItem(planks);
 		button = ForceRegistry.BLOCKS.registerBlock("force_button", (properties) -> new ButtonBlock(setType, 30, properties), () -> BlockBehaviour.Properties.of().noCollision().strength(0.5F).pushReaction(PushReaction.POPPED));
 		ForceRegistry.ITEMS.registerSimpleBlockItem(button);
@@ -217,7 +217,7 @@ public class ForcePlankReg {
 				BlockBehaviour.Properties.of()
 						.mapColor(planks.get().defaultMapColor())
 						.instrument(NoteBlockInstrument.BASS)
-						.sound(SoundType.SHELF)
+						.sound(BlockSoundSets.SHELF)
 						.ignitedByLava()
 						.strength(2.0F, 3.0F)
 		);

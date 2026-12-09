@@ -50,35 +50,35 @@ public class InfuserMenu extends AbstractContainerMenu {
 
 		//Modifier Slots [0, 7] around the outside starting at the top middle going clockwise
 		var handler = be.getItemHandler(null);
-		this.addSlot(new UnlockableSlot(handler, 0, 80, 20));
-		this.addSlot(new UnlockableSlot(handler, 1, 104, 32));
-		this.addSlot(new UnlockableSlot(handler, 2, 116, 57));
-		this.addSlot(new UnlockableSlot(handler, 3, 104, 81));
-		this.addSlot(new UnlockableSlot(handler, 4, 80, 93));
-		this.addSlot(new UnlockableSlot(handler, 5, 56, 81));
-		this.addSlot(new UnlockableSlot(handler, 6, 44, 57));
-		this.addSlot(new UnlockableSlot(handler, 7, 56, 32));
+		this.addSlot(new UnlockableSlot(handler, 0, 80, 20, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 1, 104, 32, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 2, 116, 57, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 3, 104, 81, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 4, 80, 93, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 5, 56, 81, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 6, 44, 57, Slot.Section.INPUT));
+		this.addSlot(new UnlockableSlot(handler, 7, 56, 32, Slot.Section.INPUT));
 
 		//Tools Slot in the middle
-		this.addSlot(new MatrixUpdatingSlot(handler, InfuserBlockEntity.SLOT_TOOL, 80, 57));
+		this.addSlot(new MatrixUpdatingSlot(handler, InfuserBlockEntity.SLOT_TOOL, 80, 57, Slot.Section.INPUT));
 
 		//Force Gem Slot top left
-		this.addSlot(new SlotForceGems(handler, InfuserBlockEntity.SLOT_GEM, 8, 23));
+		this.addSlot(new SlotForceGems(handler, InfuserBlockEntity.SLOT_GEM, 8, 23, Slot.Section.INPUT));
 
 		//Book Upgrade Slot top left
-		this.addSlot(new MatrixUpdatingSlot(handler, InfuserBlockEntity.SLOT_BOOK, 8, 5));
+		this.addSlot(new MatrixUpdatingSlot(handler, InfuserBlockEntity.SLOT_BOOK, 8, 5, Slot.Section.INPUT));
 
 		//player inventory here
 		int xPos = 8;
 		int yPos = 127;
 		for (int y = 0; y < 3; ++y) {
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58));
+			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 		}
 
 		trackPower();
@@ -266,8 +266,8 @@ public class InfuserMenu extends AbstractContainerMenu {
 	}
 
 	public static class MatrixUpdatingSlot extends ResourceHandlerSlot {
-		public MatrixUpdatingSlot(ItemStacksResourceHandler handler, int index, int xPosition, int yPosition) {
-			super(handler, handler::set, index, xPosition, yPosition);
+		public MatrixUpdatingSlot(ItemStacksResourceHandler handler, int index, int posX, int posY, Slot.Section section) {
+			super(handler, handler::set, index, posX, posY, section);
 		}
 
 //		@Override
@@ -283,8 +283,8 @@ public class InfuserMenu extends AbstractContainerMenu {
 	}
 
 	public class UnlockableSlot extends MatrixUpdatingSlot {
-		public UnlockableSlot(ItemStacksResourceHandler handler, int index, int xPosition, int yPosition) {
-			super(handler, index, xPosition, yPosition);
+		public UnlockableSlot(ItemStacksResourceHandler handler, int index, int posX, int posY, Slot.Section section) {
+			super(handler, index, posX, posY, section);
 		}
 
 		@Override
@@ -309,8 +309,8 @@ public class InfuserMenu extends AbstractContainerMenu {
 
 	public static class SlotForceGems extends ResourceHandlerSlot {
 
-		public SlotForceGems(ItemStacksResourceHandler handler, int index, int posX, int posY) {
-			super(handler, handler::set, index, posX, posY);
+		public SlotForceGems(ItemStacksResourceHandler handler, int index, int posX, int posY, Slot.Section section) {
+			super(handler, handler::set, index, posX, posY, section);
 		}
 
 		@Override

@@ -43,23 +43,23 @@ public class ForceEngineMenu extends AbstractContainerMenu {
 		this.player = playerInventoryIn.player;
 
 		//Fuel slot
-		this.addSlot(new FuelSlot(te.inputHandler, 0, 42, 23));
-		this.addSlot(new ThrottleSlot(te.inputHandler, 1, 118, 23));
+		this.addSlot(new FuelSlot(te.inputHandler, 0, 42, 23, Slot.Section.INPUT));
+		this.addSlot(new ThrottleSlot(te.inputHandler, 1, 118, 23, Slot.Section.INPUT));
 		//Output slot
-		this.addSlot(new OutputSlot(te.outputHandler, 0, 42, 42));
-		this.addSlot(new OutputSlot(te.outputHandler, 1, 118, 42));
+		this.addSlot(new OutputSlot(te.outputHandler, 0, 42, 42, Slot.Section.RESULT));
+		this.addSlot(new OutputSlot(te.outputHandler, 1, 118, 42, Slot.Section.RESULT));
 
 		//player inventory here
 		int xPos = 8;
 		int yPos = 79;
 		for (int y = 0; y < 3; ++y) {
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new Slot(playerInventoryIn, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58));
+			this.addSlot(new Slot(playerInventoryIn, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 		}
 
 		trackFluids();

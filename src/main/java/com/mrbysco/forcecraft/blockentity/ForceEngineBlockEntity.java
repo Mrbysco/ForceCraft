@@ -9,6 +9,7 @@ import com.mrbysco.forcecraft.registry.ForceRegistry;
 import com.mrbysco.forcecraft.registry.ForceTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -229,7 +230,7 @@ public class ForceEngineBlockEntity extends BlockEntity implements MenuProvider 
 		ItemResource outputResource = outputHandler.getResource(0);
 
 		if (inputResource.is(ForceTags.Items.GEMS_FORCE)) {
-			FluidStack force = new FluidStack(ForceFluids.FORCE_FLUID_SOURCE.get(), FLUID_PER_GEM);
+			FluidStack force = new FluidStack(ForceFluids.FORCE_FLUID.get(), FLUID_PER_GEM);
 			try (var tx = Transaction.openRoot()) {
 				if (tank.insert(0, FluidResource.of(force), force.amount(), tx) == force.amount()) {
 					if (inputHandler.extract(inputResource, 1, tx) == 1) {
@@ -238,7 +239,7 @@ public class ForceEngineBlockEntity extends BlockEntity implements MenuProvider 
 				}
 			}
 		} else if (inputResource.is(Tags.Items.NETHER_STARS)) {
-			FluidStack force = new FluidStack(ForceFluids.FORCE_FLUID_SOURCE.get(), FLUID_PER_GEM * 10);
+			FluidStack force = new FluidStack(ForceFluids.FORCE_FLUID.get(), FLUID_PER_GEM * 10);
 
 			try (var tx = Transaction.openRoot()) {
 				if (tank.insert(1, FluidResource.of(force), force.amount(), tx) == force.amount()) {
@@ -461,10 +462,10 @@ public class ForceEngineBlockEntity extends BlockEntity implements MenuProvider 
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		CompoundTag tag = new CompoundTag();
 		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(ForceCraft.LOGGER)) {
-			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, lookupProvider);
+			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, registries);
 			this.saveAdditional(output);
 			tag.merge(output.buildResult());
 		}

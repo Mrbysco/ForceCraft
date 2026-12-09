@@ -31,7 +31,7 @@ public class ForceFurnaceMenu extends AbstractFurnaceMenu {
 		super(ForceMenus.FORCE_FURNACE.get(), RecipePropertySet.FURNACE_INPUT, RecipeBookType.FURNACE,
 				containerId, inventory, furnace, furnace.getDataAccess());
 		this.furnace = furnace;
-		this.addSlot(new UpgradeSlot(furnace.getUpgradeHandler(), 0, 12, 12));
+		this.addSlot(new UpgradeSlot(furnace.getUpgradeHandler(), 0, 12, 12, Slot.Section.INPUT));
 	}
 
 	private static ForceFurnaceBlockEntity getBlockEntity(Inventory inventory, FriendlyByteBuf data) {

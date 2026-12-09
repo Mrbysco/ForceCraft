@@ -20,6 +20,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -28,7 +29,7 @@ import java.util.function.Supplier;
 public class ForceEntities {
 	public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(Reference.MOD_ID);
 
-	public static final Supplier<EntityType<Bomb>> BOMB = ENTITY_TYPES.registerEntityType("bomb",
+	public static final DeferredHolder<EntityType<?>, EntityType<Bomb>> BOMB = ENTITY_TYPES.registerEntityType("bomb",
 			Bomb::new, MobCategory.MISC,
 			builder -> builder
 					.noLootTable()
@@ -39,7 +40,7 @@ public class ForceEntities {
 					.updateInterval(10)
 	);
 
-	public static final Supplier<EntityType<ForceArrow>> FORCE_ARROW = ENTITY_TYPES.registerEntityType("force_arrow",
+	public static final DeferredHolder<EntityType<?>, EntityType<ForceArrow>> FORCE_ARROW = ENTITY_TYPES.registerEntityType("force_arrow",
 			ForceArrow::new, MobCategory.MISC,
 			builder -> builder
 					.noLootTable()
@@ -49,7 +50,7 @@ public class ForceEntities {
 					.updateInterval(20)
 	);
 
-	public static final Supplier<EntityType<ColdChicken>> COLD_CHICKEN = ENTITY_TYPES.registerEntityType("cold_chicken",
+	public static final DeferredHolder<EntityType<?>, EntityType<ColdChicken>> COLD_CHICKEN = ENTITY_TYPES.registerEntityType("cold_chicken",
 			ColdChicken::new, MobCategory.CREATURE,
 			builder -> builder
 					.sized(0.4F, 0.7F)
@@ -58,7 +59,7 @@ public class ForceEntities {
 					.clientTrackingRange(10)
 	);
 
-	public static final Supplier<EntityType<ColdCow>> COLD_COW = ENTITY_TYPES.registerEntityType("cold_cow",
+	public static final DeferredHolder<EntityType<?>, EntityType<ColdCow>> COLD_COW = ENTITY_TYPES.registerEntityType("cold_cow",
 			ColdCow::new, MobCategory.CREATURE,
 			builder -> builder
 					.sized(0.9F, 1.4F)
@@ -67,7 +68,7 @@ public class ForceEntities {
 					.clientTrackingRange(10)
 	);
 
-	public static final Supplier<EntityType<ColdPig>> COLD_PIG = ENTITY_TYPES.registerEntityType("cold_pig",
+	public static final DeferredHolder<EntityType<?>, EntityType<ColdPig>> COLD_PIG = ENTITY_TYPES.registerEntityType("cold_pig",
 			ColdPig::new, MobCategory.CREATURE,
 			builder -> builder
 					.sized(0.9F, 0.9F)
@@ -75,7 +76,7 @@ public class ForceEntities {
 					.clientTrackingRange(10)
 	);
 
-	public static final Supplier<EntityType<CreeperTot>> CREEPER_TOT = ENTITY_TYPES.registerEntityType("creeper_tot",
+	public static final DeferredHolder<EntityType<?>, EntityType<CreeperTot>> CREEPER_TOT = ENTITY_TYPES.registerEntityType("creeper_tot",
 			CreeperTot::new, MobCategory.MONSTER,
 			builder -> builder
 					.sized(0.6F, 1.1F)
@@ -83,7 +84,7 @@ public class ForceEntities {
 					.clientTrackingRange(8)
 	);
 
-	public static final Supplier<EntityType<EnderTot>> ENDER_TOT = ENTITY_TYPES.registerEntityType("ender_tot",
+	public static final DeferredHolder<EntityType<?>, EntityType<EnderTot>> ENDER_TOT = ENTITY_TYPES.registerEntityType("ender_tot",
 			EnderTot::new, MobCategory.MONSTER,
 			builder -> builder
 					.sized(0.6F, 1.6F)
@@ -94,7 +95,7 @@ public class ForceEntities {
 
 	);
 
-	public static final Supplier<EntityType<AngryEnderman>> ANGRY_ENDERMAN = ENTITY_TYPES.registerEntityType("angry_enderman",
+	public static final DeferredHolder<EntityType<?>, EntityType<AngryEnderman>> ANGRY_ENDERMAN = ENTITY_TYPES.registerEntityType("angry_enderman",
 			AngryEnderman::new, MobCategory.MONSTER,
 			builder -> builder
 					.sized(0.6F, 2.9F)

@@ -54,11 +54,11 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -68,6 +68,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
@@ -90,43 +91,43 @@ public class ForceRegistry {
 
 	public static final DeferredBlock<DropExperienceBlock> POWER_ORE = BLOCKS.registerBlock("power_ore", (properties) -> new DropExperienceBlock(ConstantInt.of(0), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0F, 3.0F));
 	public static final DeferredItem<BlockItem> POWER_ORE_ITEM = ITEMS.registerSimpleBlockItem(POWER_ORE, (properties) -> properties.rarity(Rarity.UNCOMMON));
-	public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_POWER_ORE = BLOCKS.registerBlock("deepslate_power_ore", (properties) -> new DropExperienceBlock(ConstantInt.of(0), properties), () -> BlockBehaviour.Properties.ofLegacyCopy(POWER_ORE.get()).mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE));
+	public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_POWER_ORE = BLOCKS.registerBlock("deepslate_power_ore", (properties) -> new DropExperienceBlock(ConstantInt.of(0), properties), () -> BlockBehaviour.Properties.ofLegacyCopy(POWER_ORE.get()).mapColor(MapColor.DEEPSLATE).strength(4.5F, 3.0F).sound(BlockSoundSets.DEEPSLATE));
 	public static final DeferredItem<BlockItem> DEEPSLATE_POWER_ORE_ITEM = ITEMS.registerSimpleBlockItem(DEEPSLATE_POWER_ORE, (properties) -> properties.rarity(Rarity.UNCOMMON));
-	public static final DeferredBlock<DropExperienceBlock> NETHER_POWER_ORE = BLOCKS.registerBlock("nether_power_ore", (properties) -> new DropExperienceBlock(ConstantInt.of(0), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0F, 3.0F).sound(SoundType.NETHER_ORE));
+	public static final DeferredBlock<DropExperienceBlock> NETHER_POWER_ORE = BLOCKS.registerBlock("nether_power_ore", (properties) -> new DropExperienceBlock(ConstantInt.of(0), properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0F, 3.0F).sound(BlockSoundSets.NETHER_ORE));
 	public static final DeferredItem<BlockItem> NETHER_POWER_ORE_ITEM = ITEMS.registerSimpleBlockItem(NETHER_POWER_ORE, (properties) -> properties.rarity(Rarity.UNCOMMON));
 
-	public static final DeferredBlock<RotatedPillarBlock> FORCE_LOG = BLOCKS.registerBlock("force_log", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).lightLevel((state) -> 2).ignitedByLava());
+	public static final DeferredBlock<RotatedPillarBlock> FORCE_LOG = BLOCKS.registerBlock("force_log", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.SAND).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(BlockSoundSets.WOOD).lightLevel((state) -> 2).ignitedByLava());
 	public static final DeferredItem<BlockItem> FORCE_LOG_ITEM = ITEMS.registerSimpleBlockItem(FORCE_LOG);
 	public static final DeferredBlock<RotatedPillarBlock> FORCE_WOOD = BLOCKS.registerBlock("force_wood", RotatedPillarBlock::new, () -> BlockBehaviour.Properties.ofLegacyCopy(FORCE_LOG.get()));
 	public static final DeferredItem<BlockItem> FORCE_WOOD_ITEM = ITEMS.registerSimpleBlockItem(FORCE_WOOD);
 	public static final ForcePlankReg FORCE_PLANKS = new ForcePlankReg();
 	public static final DeferredBlock<LeavesBlock> FORCE_LEAVES = BLOCKS.registerBlock("force_leaves", (properties) ->
-			new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, ARGB.opaque(0xafbc63)), AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties), () ->
+			new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, ARGB.opaque(0xafbc63)), Optional.empty(), properties), () ->
 			BlockBehaviour.Properties.of()
-					.mapColor(MapColor.PLANT).strength(0.3f).pushReaction(PushReaction.POPPED).randomTicks().sound(SoundType.GRASS).noOcclusion()
+					.mapColor(MapColor.PLANT).strength(0.3f).pushReaction(PushReaction.POPPED).randomTicks().sound(BlockSoundSets.GRASS).noOcclusion()
 					.isValidSpawn(Blocks::ocelotOrParrot)
 					.isSuffocating((state, level, pos) -> false)
 					.isViewBlocking((state, level, pos, aabb) -> false));
 	public static final DeferredItem<BlockItem> FORCE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem(FORCE_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
 	public static final DeferredBlock<SaplingBlock> FORCE_SAPLING = BLOCKS.registerBlock("force_sapling", (properties) ->
-			new SaplingBlock(ForceTreeGrower.FORCE, properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).pushReaction(PushReaction.POPPED).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
+			new SaplingBlock(ForceTreeGrower.FORCE, properties), () -> BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).pushReaction(PushReaction.POPPED).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
 	public static final DeferredItem<BlockItem> FORCE_SAPLING_ITEM = ITEMS.registerSimpleBlockItem(FORCE_SAPLING, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
 	public static final DeferredBlock<FlowerPotBlock> POTTED_FORCE_SAPLING = BLOCKS.registerBlock("potted_force_sapling", (properties) ->
 			new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, FORCE_SAPLING, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
 	public static final DeferredBlock<ForceEngineBlock> FORCE_ENGINE = BLOCKS.registerBlock("force_engine", ForceEngineBlock::new, () ->
-			BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL).requiresCorrectToolForDrops().strength(4.0F, 18.0F)
+			BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().strength(4.0F, 18.0F)
 					.lightLevel(ForceEngineBlock.getLightValueActive(8)));
 	public static final DeferredItem<BlockItem> FORCE_ENGINE_ITEM = ITEMS.registerSimpleBlockItem(FORCE_ENGINE);
 
-	public static final Supplier<BlockEntityType<ForceEngineBlockEntity>> FORCE_ENGINE_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("force_engine", () -> new BlockEntityType<>(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ForceEngineBlockEntity>> FORCE_ENGINE_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("force_engine", () -> new BlockEntityType<>(
 			ForceEngineBlockEntity::new, ForceRegistry.FORCE_ENGINE.get()));
 
 	public static final DeferredBlock<InfuserBlock> FORCE_INFUSER = BLOCKS.registerBlock("force_infuser", InfuserBlock::new, () ->
 			BlockBehaviour.Properties.of().mapColor(MapColor.STONE).pushReaction(PushReaction.IMMOVEABLE).requiresCorrectToolForDrops().strength(2.0F));
 	public static final DeferredItem<BlockItem> INFUSER_ITEM = ITEMS.registerSimpleBlockItem(FORCE_INFUSER);
 
-	public static final Supplier<BlockEntityType<InfuserBlockEntity>> INFUSER_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("force_infuser", () -> new BlockEntityType<>(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InfuserBlockEntity>> INFUSER_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("force_infuser", () -> new BlockEntityType<>(
 			InfuserBlockEntity::new, ForceRegistry.FORCE_INFUSER.get()));
 
 	public static final DeferredBlock<ForceFurnaceBlock> FORCE_FURNACE = BLOCKS.registerBlock("force_furnace", ForceFurnaceBlock::new, () ->
@@ -248,21 +249,21 @@ public class ForceRegistry {
 		return createTorch(name, color, Optional.empty());
 	}
 
-	public static final Supplier<BlockEntityType<AbstractTorchBlockEntity>> HEAT_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("heat_torch", () -> new BlockEntityType<>(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractTorchBlockEntity>> HEAT_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("heat_torch", () -> new BlockEntityType<>(
 			HeatTorchBlockEntity::new, HEAT_TORCH.getTorch().get(), HEAT_TORCH.getWallTorch().get()));
 
-	public static final Supplier<BlockEntityType<AbstractTorchBlockEntity>> HEALING_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("healing_torch", () -> new BlockEntityType<>(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractTorchBlockEntity>> HEALING_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("healing_torch", () -> new BlockEntityType<>(
 			HealingTorchBlockEntity::new, HEALING_TORCH.getTorch().get(), HEALING_TORCH.getWallTorch().get()));
 
-	public static final Supplier<BlockEntityType<AbstractTorchBlockEntity>> BANE_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("bane_torch", () -> new BlockEntityType<>(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractTorchBlockEntity>> BANE_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("bane_torch", () -> new BlockEntityType<>(
 			BaneTorchBlockEntity::new, BANE_TORCH.getTorch().get(), BANE_TORCH.getWallTorch().get()));
 
-	public static final Supplier<BlockEntityType<AbstractTorchBlockEntity>> TIME_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("time_torch", () -> new BlockEntityType<>(
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AbstractTorchBlockEntity>> TIME_TORCH_ENTITY = BLOCK_ENTITY_TYPES.register("time_torch", () -> new BlockEntityType<>(
 			TimeTorchBlockEntity::new, TIME_TORCH.getTorch().get(), TIME_TORCH.getWallTorch().get()));
 
 	//Fluid
 	public static final DeferredBlock<ForceFluidBlock> FORCE_FLUID_BLOCK = BLOCKS.registerBlock("force_fluid", (properties) ->
-			new ForceFluidBlock(ForceFluids.FORCE_FLUID_SOURCE.get(), properties), () ->
+			new ForceFluidBlock(ForceFluids.FORCE_FLUID.get(), properties), () ->
 			BlockBehaviour.Properties.of().mapColor(MapColor.SAND).replaceable().noCollision()
 					.strength(100.0F).pushReaction(PushReaction.POPPED).liquid()
 					.lightLevel(state -> 15).noLootTable()
@@ -310,7 +311,7 @@ public class ForceRegistry {
 	public static final DeferredItem<Item> FORCE_STICK = ITEMS.registerSimpleItem("force_stick");
 	public static final DeferredItem<Item> FORCE_GEAR = ITEMS.registerSimpleItem("force_gear");
 	public static final DeferredItem<BucketItem> FORCE_BUCKET = ITEMS.registerItem("force_bucket", (properties) ->
-			new BucketItem(ForceFluids.FORCE_FLUID_SOURCE.get(), properties), () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
+			new BucketItem(ForceFluids.FORCE_FLUID.get(), properties), () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 	public static final DeferredItem<Item> CLAW = ITEMS.registerSimpleItem("claw");
 	public static final DeferredItem<Item> INERT_CORE = ITEMS.registerSimpleItem("inert_core");
 	public static final DeferredItem<Item> ROCS_FEATHER = ITEMS.registerSimpleItem("rocs_feather");

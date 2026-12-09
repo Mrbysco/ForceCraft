@@ -2,7 +2,7 @@ plugins {
     id 'idea'
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'net.darkhax.curseforgegradle' version '1.3.33'
     id 'com.modrinth.minotaur' version "2.+"
 }
@@ -113,10 +113,10 @@ repositories {
 
 dependencies {
     compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge-api:${jei_version}"
-    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
+//    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
 
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
-    localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+//    localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
 //    compileOnly "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
 //    localRuntime "vazkii.patchouli:patchouli-neoforge:${patchouli_version}"
@@ -174,7 +174,7 @@ if (System.getenv().CURSEFORGE_KEY) {
         mainFile.changelogType = 'markdown'
 
 //        mainFile.addRequirement()
-        mainFile.addOptional("jei")
+//        mainFile.addOptional("jei")
     }
 }
 
@@ -191,7 +191,7 @@ if (System.getenv().MODRINTH_KEY) {
         loaders = ["neoforge"]
 
         dependencies {
-            optional.project "jei"
+//            optional.project "jei"
         }
     }
 }

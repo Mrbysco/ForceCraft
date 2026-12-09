@@ -71,13 +71,13 @@ public class CreeperTot extends Creeper {
 	public List<FireworkExplosion> getFireworkTag() {
 		int[] colors = new int[16];
 		for (int i = 0; i < 16; i++) {
-			colors[i] = DyeColor.byId(i).getFireworkColor();
+			colors[i] = FireworkExplosion.defaultFireworkTint(DyeColor.byId(i));
 		}
 		return List.of(new FireworkExplosion(FireworkExplosion.Shape.SMALL_BALL, IntList.of(colors), IntList.of(colors), false, true));
 	}
 
 	public List<FireworkExplosion> getCreeperFireworkTag() {
-		IntList lime = IntList.of(DyeColor.LIME.getFireworkColor());
+		IntList lime = IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.LIME));
 		return List.of(new FireworkExplosion(FireworkExplosion.Shape.CREEPER, lime, lime, false, true));
 	}
 

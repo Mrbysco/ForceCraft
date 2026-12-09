@@ -2,7 +2,11 @@ package com.mrbysco.forcecraft.data;
 
 import com.mojang.serialization.Codec;
 import com.mrbysco.forcecraft.registry.ForceEffects;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffectInstance;
 
@@ -13,6 +17,8 @@ public enum TimeMode implements StringRepresentable {
 	HYPER("forcecraft.time_mode.hyper");
 
 	public static final Codec<TimeMode> CODEC = StringRepresentable.fromEnum(TimeMode::values);
+	public static final StreamCodec<ByteBuf, TimeMode> STREAM_CODEC = ByteBufCodecs.idMapper(
+			ByIdMap.continuous(Enum::ordinal, values(), ByIdMap.OutOfBoundsStrategy.ZERO), Enum::ordinal);
 
 	private final String langKey;
 

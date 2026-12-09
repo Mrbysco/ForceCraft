@@ -53,7 +53,7 @@ public class ForcePackMenu extends AbstractContainerMenu {
 		//Maxes at 40
 		for (int j = 0; j < numRows; ++j) {
 			for (int k = 0; k < 8; ++k) {
-				this.addSlot(new ResourceHandlerSlot(inventory, inventory::set, k + j * 8, xPosC + k * 18, yPosC + j * 18) {
+				this.addSlot(new ResourceHandlerSlot(inventory, inventory::set, k + j * 8, xPosC + k * 18, yPosC + j * 18, Slot.Section.CONTAINER) {
 					@Override
 					public boolean mayPlace(@NotNull ItemStack stack) {
 						return !(stack.getItem() instanceof ForcePackItem || stack.getItem() instanceof ForceBeltItem);
@@ -69,13 +69,13 @@ public class ForcePackMenu extends AbstractContainerMenu {
 		//Slots 9-99
 		for (int y = 0; y < 3; ++y) {
 			for (int x = 0; x < 9; ++x) {
-				this.addSlot(new Slot(playerInventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18));
+				this.addSlot(new Slot(playerInventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY));
 			}
 		}
 
 		//Slots 0-8
 		for (int x = 0; x < 9; ++x) {
-			this.addSlot(new Slot(playerInventory, x, xPos + x * 18, yPos + 58));
+			this.addSlot(new Slot(playerInventory, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR));
 		}
 	}
 

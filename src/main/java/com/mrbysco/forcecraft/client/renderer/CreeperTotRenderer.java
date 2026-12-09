@@ -16,7 +16,7 @@ public class CreeperTotRenderer extends MobRenderer<CreeperTot, CreeperTotRender
 	private static final Identifier CREEPER_TEXTURES = Reference.modLoc("textures/entity/creeper_tot.png");
 
 	public CreeperTotRenderer(EntityRendererProvider.Context context) {
-		super(context, new CreeperTotModel(context.bakeLayer(ClientHandler.CREEPER_TOT)), 0.2F);
+		super(context, new CreeperTotModel(context.bakeLayer(ClientHandler.CREEPER_TOT_LAYER)), 0.2F);
 		this.addLayer(new CreeperTotPowerLayer(this, context.getModelSet()));
 	}
 
@@ -24,7 +24,7 @@ public class CreeperTotRenderer extends MobRenderer<CreeperTot, CreeperTotRender
 	protected void scale(CreeperTotRenderState state, PoseStack poseStack) {
 		float g = state.swelling;
 		float wobble = 1.0F + Mth.sin(g * 100.0F) * g * 0.01F;
-		g = Mth.clamp(g, 0.0F, 1.0F);
+		g = Math.clamp(g, 0.0F, 1.0F);
 		g *= g;
 		g *= g;
 		float s = (1.0F + g * 0.4F) * wobble;
@@ -35,7 +35,7 @@ public class CreeperTotRenderer extends MobRenderer<CreeperTot, CreeperTotRender
 	@Override
 	protected float getWhiteOverlayProgress(CreeperTotRenderState state) {
 		float step = state.swelling;
-		return (int) (step * 10.0F) % 2 == 0 ? 0.0F : Mth.clamp(step, 0.5F, 1.0F);
+		return (int) (step * 10.0F) % 2 == 0 ? 0.0F : Math.clamp(step, 0.5F, 1.0F);
 	}
 
 	@Override

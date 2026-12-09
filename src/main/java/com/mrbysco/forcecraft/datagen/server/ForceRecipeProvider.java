@@ -60,7 +60,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.pattern("I ")
 				.define('G', ForceRegistry.FORCE_GEM)
 				.define('I', Tags.Items.INGOTS_GOLD)
-				.unlockedBy("has_force_gem", this.has(ForceRegistry.FORCE_GEM))
+				.unlockedBy("has_force_gem", this.has(ForceRegistry.FORCE_GEM.asItem()))
 				.unlockedBy("has_ingot", this.has(Tags.Items.INGOTS_GOLD))
 				.save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.parse("forcecraft:force_ingot_from_gold")));
 		shaped(RecipeCategory.MISC, ForceRegistry.FORCE_INGOT, 2)
@@ -68,19 +68,19 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.pattern("I ")
 				.define('G', ForceRegistry.FORCE_GEM)
 				.define('I', Tags.Items.INGOTS_IRON)
-				.unlockedBy("has_force_gem", this.has(ForceRegistry.FORCE_GEM))
+				.unlockedBy("has_force_gem", this.has(ForceRegistry.FORCE_GEM.asItem()))
 				.unlockedBy("has_ingot", this.has(Tags.Items.INGOTS_IRON))
 				.save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.parse("forcecraft:force_ingot_from_iron")));
 		shapeless(RecipeCategory.MISC, ForceRegistry.FORCE_NUGGET, 9)
 				.requires(ForceRegistry.FORCE_INGOT)
-				.unlockedBy("has_force_ingot", this.has(ForceRegistry.FORCE_INGOT))
+				.unlockedBy("has_force_ingot", this.has(ForceRegistry.FORCE_INGOT.asItem()))
 				.save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.parse("forcecraft:force_nugget_from_ingot")));
 		shaped(RecipeCategory.MISC, ForceRegistry.FORCE_INGOT)
 				.define('#', ForceRegistry.FORCE_NUGGET)
 				.pattern("###")
 				.pattern("###")
 				.pattern("###")
-				.unlockedBy("has_force_nugget", this.has(ForceRegistry.FORCE_NUGGET))
+				.unlockedBy("has_force_nugget", this.has(ForceRegistry.FORCE_NUGGET.asItem()))
 				.save(this.output, ResourceKey.create(Registries.RECIPE, Identifier.parse("forcecraft:force_ingot_from_nuggets")));
 
 		shaped(RecipeCategory.TOOLS, ForceRegistry.FORCE_PACK.get())
@@ -117,7 +117,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.pattern("FFF")
 				.define('F', Items.FIRE_CHARGE)
 				.define('G', ForceRegistry.GOLDEN_POWER_SOURCE)
-				.unlockedBy("has_golden_power_source", this.has(ForceRegistry.GOLDEN_POWER_SOURCE))
+				.unlockedBy("has_golden_power_source", this.has(ForceRegistry.GOLDEN_POWER_SOURCE.asItem()))
 				.unlockedBy("has_fire_charge", this.has(Items.FIRE_CHARGE))
 				.save(this.output);
 		shaped(RecipeCategory.TOOLS, ForceRegistry.SUPER_BOMB)
@@ -126,7 +126,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.pattern("BBB")
 				.define('B', ForceRegistry.BOMB)
 				.define('O', ForceTags.BlockItems.ORES_POWER.item())
-				.unlockedBy("has_bomb", this.has(ForceRegistry.BOMB))
+				.unlockedBy("has_bomb", this.has(ForceRegistry.BOMB.asItem()))
 				.save(this.output);
 
 
@@ -149,8 +149,8 @@ public class ForceRecipeProvider extends RecipeProvider {
 							.pattern("S")
 							.define('G', ForceRegistry.GOLDEN_POWER_SOURCE)
 							.define('S', ForceRegistry.FORCE_STICK)
-							.unlockedBy("has_golden_power_source", this.has(ForceRegistry.GOLDEN_POWER_SOURCE))
-							.unlockedBy("has_stick", this.has(ForceRegistry.FORCE_STICK))
+							.unlockedBy("has_golden_power_source", this.has(ForceRegistry.GOLDEN_POWER_SOURCE.asItem()))
+							.unlockedBy("has_stick", this.has(ForceRegistry.FORCE_STICK.asItem()))
 							.save(this.output);
 				}
 			}
@@ -163,7 +163,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.define('I', ForceRegistry.FORCE_INGOT)
 				.define('S', ForceRegistry.FORCE_STICK)
 				.define('N', ForceRegistry.FORCE_NUGGET)
-				.unlockedBy("has_force_ingot", this.has(ForceRegistry.FORCE_INGOT))
+				.unlockedBy("has_force_ingot", this.has(ForceRegistry.FORCE_INGOT.asItem()))
 				.save(output);
 
 		ItemStackTemplate damagedRod = new ItemStackTemplate(ForceRegistry.FORCE_ROD, DataComponentPatch.builder()
@@ -176,7 +176,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.define('I', ForceRegistry.FORCE_INGOT)
 				.define('S', tag(Tags.Items.RODS_WOODEN))
 				.define('N', ForceRegistry.FORCE_NUGGET)
-				.unlockedBy("has_force_ingot", this.has(ForceRegistry.FORCE_INGOT))
+				.unlockedBy("has_force_ingot", this.has(ForceRegistry.FORCE_INGOT.asItem()))
 				.save(output, ResourceKey.create(Registries.RECIPE, Identifier.parse("forcecraft:force_rod_from_sticks")));
 		generateTransmutations();
 		addInfuserRecipes();
@@ -192,7 +192,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.define('P', Items.PISTON)
 				.unlockedBy("has_force_ingot", has(ForceTags.Items.INGOTS_FORCE))
 				.unlockedBy("has_glass", has(Tags.BlockItems.GLASS_BLOCKS.item()))
-				.unlockedBy("has_force_gear", has(ForceRegistry.FORCE_GEAR))
+				.unlockedBy("has_force_gear", has(ForceRegistry.FORCE_GEAR.asItem()))
 				.unlockedBy("has_piston", has(Items.PISTON))
 				.save(output);
 
@@ -281,7 +281,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.define('D', ForceRegistry.FEATHER_DUST)
 				.define('G', Tags.Items.DUSTS_GLOWSTONE)
 				.define('F', Tags.Items.FEATHERS)
-				.unlockedBy("has_feather_dust", has(ForceRegistry.FEATHER_DUST))
+				.unlockedBy("has_feather_dust", has(ForceRegistry.FEATHER_DUST.asItem()))
 				.unlockedBy("has_glowstone_dust", has(Tags.Items.DUSTS_GLOWSTONE))
 				.unlockedBy("has_feather", has(Tags.Items.FEATHERS))
 				.save(output);
@@ -335,7 +335,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.define('F', ForceTags.Items.INGOTS_FORCE)
 				.define('S', ForceRegistry.FORCE_ROD)
 				.unlockedBy("has_force_ingot", has(ForceTags.Items.INGOTS_FORCE))
-				.unlockedBy("has_force_rod", has(ForceRegistry.FORCE_ROD))
+				.unlockedBy("has_force_rod", has(ForceRegistry.FORCE_ROD.asItem()))
 				.save(output);
 		shaped(RecipeCategory.TOOLS, ForceRegistry.FORCE_SHEARS.get())
 				.pattern("F ")
@@ -726,11 +726,11 @@ public class ForceRecipeProvider extends RecipeProvider {
 
 	private void addInfuserRecipes() {
 		// Tier 1:
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_NUGGET), tag(ForceTags.Items.VALID_FORCE_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_NUGGET.asItem()), tag(ForceTags.Items.VALID_FORCE_ITEMS),
 						LeveledUpgrade.of(ForceComponents.FORCE.get(), 2), UpgradeBookTier.ONE, 25, 200).group("force")
 				.save(output, Reference.modLoc("infuse/force"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.CLAW), tag(ForceTags.Items.VALID_DAMAGE_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.CLAW.asItem()), tag(ForceTags.Items.VALID_DAMAGE_ITEMS),
 						LeveledUpgrade.of(ForceComponents.DAMAGE.get(), 5, ForceTags.Items.LIMITED_DAMAGE_ITEMS), UpgradeBookTier.ONE, 30, 200).group("damage")
 				.save(output, Reference.modLoc("infuse/damage"));
 
@@ -747,23 +747,23 @@ public class ForceRecipeProvider extends RecipeProvider {
 						FlagUpgrade.of(ForceComponents.RAINBOW.get()), UpgradeBookTier.TWO, 10, 200).group("rainbow")
 				.save(output, Reference.modLoc("infuse/rainbow"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORTUNE), tag(ForceTags.Items.VALID_LUCK_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORTUNE.asItem()), tag(ForceTags.Items.VALID_LUCK_ITEMS),
 						LeveledUpgrade.of(ForceComponents.LUCK.get(), 4), UpgradeBookTier.TWO, 15, 200).group("luck")
 				.save(output, Reference.modLoc("infuse/luck"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE), Ingredient.of(ForceRegistry.FORCE_PACK),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE.asItem()), Ingredient.of(ForceRegistry.FORCE_PACK.asItem()),
 						new PackUpgrade(), UpgradeBookTier.TWO, 15, 200).group("pack_upgrade")
 				.save(output, Reference.modLoc("infuse/pack_upgrade"));
 
-		InfuseRecipeBuilder.convert(Ingredient.of(Items.FLINT), Ingredient.of(ForceRegistry.UPGRADE_CORE),
+		InfuseRecipeBuilder.convert(Ingredient.of(Items.FLINT), Ingredient.of(ForceRegistry.UPGRADE_CORE.asItem()),
 						new ItemStackTemplate(ForceRegistry.GRINDING_CORE), UpgradeBookTier.TWO, 15, 200).group("grinding")
 				.save(output, Reference.modLoc("infuse/grinding_core"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.SNOW_COOKIE), tag(ForceTags.Items.VALID_FREEZING_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.SNOW_COOKIE.asItem()), tag(ForceTags.Items.VALID_FREEZING_ITEMS),
 						FlagUpgrade.of(ForceComponents.FREEZING.get()), UpgradeBookTier.TWO, 15, 200).group("freezing")
 				.save(output, Reference.modLoc("infuse/freezing"));
 
-		InfuseRecipeBuilder.convert(Ingredient.of(ForceRegistry.SNOW_COOKIE), Ingredient.of(ForceRegistry.UPGRADE_CORE),
+		InfuseRecipeBuilder.convert(Ingredient.of(ForceRegistry.SNOW_COOKIE.asItem()), Ingredient.of(ForceRegistry.UPGRADE_CORE.asItem()),
 						new ItemStackTemplate(ForceRegistry.FROZEN_CORE), UpgradeBookTier.TWO, 15, 200).group("freezing")
 				.save(output, Reference.modLoc("infuse/freezing_core"));
 
@@ -793,7 +793,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 						LeveledUpgrade.of(ForceComponents.BLEED.get(), 3), UpgradeBookTier.THREE, 20, 200).group("bleed")
 				.save(output, Reference.modLoc("infuse/bleed"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE), Ingredient.of(ForceRegistry.FORCE_PACK),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE.asItem()), Ingredient.of(ForceRegistry.FORCE_PACK.asItem()),
 						new PackUpgrade(), UpgradeBookTier.THREE, 20, 200).group("pack_upgrade")
 				.save(output, Reference.modLoc("infuse/pack_upgrade2"));
 
@@ -805,7 +805,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 						FlagUpgrade.of(ForceComponents.TIME.get()), UpgradeBookTier.THREE, 20, 200).group("time")
 				.save(output.withConditions(new ConfigEnabledCondition("timeWeaponEnabled")), Reference.modLoc("infuse/time"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(Items.CLOCK), Ingredient.of(ForceRegistry.FORCE_ROD),
+		InfuseRecipeBuilder.infuse(Ingredient.of(Items.CLOCK), Ingredient.of(ForceRegistry.FORCE_ROD.asItem()),
 						FlagUpgrade.of(ForceComponents.TIME.get()), UpgradeBookTier.THREE, 20, 200).group("time")
 				.save(output.withConditions(new ConfigEnabledCondition("timeRodEnabled")), Reference.modLoc("infuse/time_rod"));
 
@@ -818,15 +818,15 @@ public class ForceRecipeProvider extends RecipeProvider {
 						new ItemStackTemplate(ForceRegistry.HEAT_CORE), UpgradeBookTier.FOUR, 30, 200).group("heat")
 				.save(output, Reference.modLoc("infuser/convert_heat"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE), Ingredient.of(ForceRegistry.FORCE_PACK),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE.asItem()), Ingredient.of(ForceRegistry.FORCE_PACK.asItem()),
 						new PackUpgrade(), UpgradeBookTier.FOUR, 30, 200).group("pack_upgrade")
 				.save(output, Reference.modLoc("infuse/pack_upgrade3"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.GOLDEN_POWER_SOURCE), tag(ForceTags.Items.VALID_HEAT_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.GOLDEN_POWER_SOURCE.asItem()), tag(ForceTags.Items.VALID_HEAT_ITEMS),
 						FlagUpgrade.of(ForceComponents.HEAT.get()), UpgradeBookTier.FOUR, 30, 200).group("heat")
 				.save(output, Reference.modLoc("infuse/heat"));
 
-		InfuseRecipeBuilder.convert(Ingredient.of(ForceRegistry.GOLDEN_POWER_SOURCE), tag(ForceTags.Items.VALID_INFUSE_TORCHES),
+		InfuseRecipeBuilder.convert(Ingredient.of(ForceRegistry.GOLDEN_POWER_SOURCE.asItem()), tag(ForceTags.Items.VALID_INFUSE_TORCHES),
 						new ItemStackTemplate(ForceRegistry.HEAT_TORCH.getTorchItem()), UpgradeBookTier.FOUR, 30, 200).group("heat")
 				.save(output, Reference.modLoc("infuse/heat_torch"));
 
@@ -845,7 +845,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 //				.save(output, Reference.modLoc("infuse/forge"));
 
 		// Tier 5:
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.ROCS_FEATHER), tag(ForceTags.Items.VALID_WING_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.ROCS_FEATHER.asItem()), tag(ForceTags.Items.VALID_WING_ITEMS),
 						FlagUpgrade.of(ForceComponents.WING.get()), UpgradeBookTier.FIVE, 35, 200).group("wing")
 				.save(output, Reference.modLoc("infuse/wing"));
 
@@ -857,7 +857,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 						new ItemStackTemplate(ForceRegistry.HEALING_TORCH.getTorchItem()), UpgradeBookTier.FIVE, 35, 200).group("healing")
 				.save(output, Reference.modLoc("infuser/healing_torch"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE), Ingredient.of(ForceRegistry.FORCE_PACK),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.FORCE_PACK_UPGRADE.asItem()), Ingredient.of(ForceRegistry.FORCE_PACK.asItem()),
 						new PackUpgrade(), UpgradeBookTier.FIVE, 30, 200).group("pack_upgrade")
 				.save(output, Reference.modLoc("infuse/pack_upgrade4"));
 
@@ -888,7 +888,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 						FlagUpgrade.of(ForceComponents.ENDER.get()), UpgradeBookTier.SIX, 45, 200).group("ender")
 				.save(output, Reference.modLoc("infuse/ender"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.SOUL_WAFER), tag(ForceTags.Items.VALID_SOUL_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.SOUL_WAFER.asItem()), tag(ForceTags.Items.VALID_SOUL_ITEMS),
 						FlagUpgrade.of(ForceComponents.SOUL.get()), UpgradeBookTier.SIX, 45, 200).group("soul")
 				.save(output, Reference.modLoc("infuse/soul"));
 
@@ -897,7 +897,7 @@ public class ForceRecipeProvider extends RecipeProvider {
 						LeveledUpgrade.of(ForceComponents.LIGHT.get(), 5), UpgradeBookTier.SEVEN, 55, 200).group("light")
 				.save(output, Reference.modLoc("infuse/light"));
 
-		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.TREASURE_CORE), tag(ForceTags.Items.VALID_TREASURE_ITEMS),
+		InfuseRecipeBuilder.infuse(Ingredient.of(ForceRegistry.TREASURE_CORE.asItem()), tag(ForceTags.Items.VALID_TREASURE_ITEMS),
 						FlagUpgrade.of(ForceComponents.TREASURE.get()), UpgradeBookTier.SEVEN, 55, 200).group("treasure")
 				.save(output, Reference.modLoc("infuse/treasure"));
 
@@ -906,19 +906,19 @@ public class ForceRecipeProvider extends RecipeProvider {
 	private void addMultiOutputRecipes() {
 		MultiOutputRecipeBuilder.freezing(tag(Tags.Items.RODS_BLAZE), 0.1F, 200)
 				.result(Items.BONE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/bone_from_blaze_rod"));
 		MultiOutputRecipeBuilder.freezing(Items.BLAZE_POWDER, 0.1F, 200)
 				.result(Items.BONE_MEAL, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/bone_meal_from_blaze_powder"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.Items.BRICKS_NORMAL), 0.1F, 200)
 				.result(Items.BRICK, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/brick_from_nether_brick"));
 		MultiOutputRecipeBuilder.freezing(Items.ROTTEN_FLESH, 0.1F, 200)
 				.result(Items.LEATHER, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/leather_from_rotten_flesh"));
 
 		ItemStackTemplate waterBottle = new ItemStackTemplate(Items.POTION, DataComponentPatch.builder()
@@ -927,306 +927,306 @@ public class ForceRecipeProvider extends RecipeProvider {
 		MultiOutputRecipeBuilder.freezing(DataComponentIngredient.of(false, waterBottle), 0.1F, 200)
 				.result(Items.ICE, 1)
 				.secondaryResult(Items.GLASS_BOTTLE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/ice_from_water_bottle"));
 
 		MultiOutputRecipeBuilder.freezing(Items.WATER_BUCKET, 0.1F, 200)
 				.result(Items.PACKED_ICE, 1)
 				.secondaryResult(Items.BUCKET, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/ice_from_water_bucket"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.BlockItems.NETHERRACKS.item()), 0.1F, 200)
 				.result(Items.COBBLESTONE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/cobblestone_from_netherrack"));
 		MultiOutputRecipeBuilder.freezing(Items.LAVA_BUCKET, 0.1F, 200)
 				.result(Items.OBSIDIAN, 1)
 				.secondaryResult(Items.BUCKET, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/obsidian_from_lava_bucket"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.BlockItems.SANDS_COLORLESS.item()), 0.1F, 200)
 				.result(Items.SANDSTONE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/sandstone_from_sand"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.BlockItems.SANDS_RED.item()), 0.1F, 200)
 				.result(Items.RED_SANDSTONE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/sandstone_from_red_sand"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.Items.SLIME_BALLS), 0.1F, 200)
 				.result(Items.SNOWBALL, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/snowball_from_slimeball"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.BlockItems.COBBLESTONES_NORMAL.item()), 0.1F, 200)
 				.result(Items.STONE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/stone_from_cobblestone"));
 		MultiOutputRecipeBuilder.freezing(tag(Tags.BlockItems.STONES.item()), 0.1F, 200)
 				.result(Items.STONE_BRICKS, 1)
-				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.FROZEN_CORE.asItem()))
 				.save(output, key("freezing/stone_bricks_from_stone"));
 
 		//Oak
 		MultiOutputRecipeBuilder.grinding(tag(Tags.BlockItems.BOOKSHELVES.item()), 1.0F, 0.1F, 400)
 				.result(Items.OAK_PLANKS, 6)
 				.secondaryResult(Items.PAPER, 9)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/oak_planks_from_bookshelf"));
 		MultiOutputRecipeBuilder.grinding(tag(Tags.BlockItems.CHESTS_WOODEN.item()), 1.0F, 0.1F, 400)
 				.result(Items.OAK_PLANKS, 8)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/oak_planks_from_chest"));
 		MultiOutputRecipeBuilder.grinding(Items.OAK_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.OAK_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/oak_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.OAK_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.OAK_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/oak_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.OAK_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.OAK_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/oak_planks_from_pressure_plate"));
 		MultiOutputRecipeBuilder.grinding(Items.CRAFTING_TABLE, 1.0F, 0.1F, 400)
 				.result(Items.OAK_PLANKS, 4)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/oak_planks_from_crafting_table"));
 		//Acacia
 		MultiOutputRecipeBuilder.grinding(Items.ACACIA_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.ACACIA_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/acacia_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.ACACIA_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.ACACIA_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/acacia_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.ACACIA_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.ACACIA_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/acacia_planks_from_pressure_plate"));
 		//Birch
 		MultiOutputRecipeBuilder.grinding(Items.BIRCH_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.BIRCH_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/birch_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.BIRCH_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.BIRCH_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/birch_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.BIRCH_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.BIRCH_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/birch_planks_from_pressure_plate"));
 		//Spruce
 		MultiOutputRecipeBuilder.grinding(Items.SPRUCE_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.SPRUCE_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/spruce_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.SPRUCE_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.SPRUCE_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/spruce_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.SPRUCE_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.SPRUCE_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/spruce_planks_from_pressure_plate"));
 		//Jungle
 		MultiOutputRecipeBuilder.grinding(Items.JUNGLE_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.JUNGLE_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/jungle_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.JUNGLE_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.JUNGLE_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/jungle_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.JUNGLE_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.JUNGLE_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/jungle_planks_from_pressure_plate"));
 		//Cherry
 		MultiOutputRecipeBuilder.grinding(Items.CHERRY_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.CHERRY_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/cherry_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.CHERRY_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.CHERRY_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/cherry_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.CHERRY_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.CHERRY_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/cherry_planks_from_pressure_plate"));
 		//Mangrove
 		MultiOutputRecipeBuilder.grinding(Items.MANGROVE_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.MANGROVE_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/mangrove_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.MANGROVE_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.MANGROVE_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/mangrove_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.MANGROVE_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.MANGROVE_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/mangrove_planks_from_pressure_plate"));
 		//Dark_Oak
 		MultiOutputRecipeBuilder.grinding(Items.DARK_OAK_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.DARK_OAK_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/dark_oak_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.DARK_OAK_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.DARK_OAK_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/dark_oak_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.DARK_OAK_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.DARK_OAK_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/dark_oak_planks_from_pressure_plate"));
 		//Pale Oak
 		MultiOutputRecipeBuilder.grinding(Items.PALE_OAK_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.PALE_OAK_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/pale_oak_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.PALE_OAK_LOGS), 1.0F, 0.1F, 400)
 				.result(Items.PALE_OAK_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/pale_oak_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.PALE_OAK_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.PALE_OAK_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/pale_oak_planks_from_pressure_plate"));
 		//Bamboo
 		MultiOutputRecipeBuilder.grinding(Items.BAMBOO_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.BAMBOO_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/bamboo_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.BAMBOO_BLOCKS), 1.0F, 0.1F, 400)
 				.result(Items.BAMBOO_PLANKS, 3)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/bamboo_planks_from_block"));
 		MultiOutputRecipeBuilder.grinding(Items.BAMBOO_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.BAMBOO_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/bamboo_planks_from_pressure_plate"));
 		//Crimson
 		MultiOutputRecipeBuilder.grinding(Items.CRIMSON_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.CRIMSON_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/crimson_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.CRIMSON_STEMS), 1.0F, 0.1F, 400)
 				.result(Items.CRIMSON_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/crimson_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.CRIMSON_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.CRIMSON_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/crimson_planks_from_pressure_plate"));
 		//Warped
 		MultiOutputRecipeBuilder.grinding(Items.WARPED_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.WARPED_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/warped_planks_from_door"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.WARPED_STEMS), 1.0F, 0.1F, 400)
 				.result(Items.WARPED_PLANKS, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/warped_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(Items.WARPED_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.WARPED_PLANKS, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/warped_planks_from_pressure_plate"));
 		//Force
 		MultiOutputRecipeBuilder.grinding(ForceRegistry.FORCE_LOG.get(), 1.0F, 0.1F, 400)
 				.result(ForceRegistry.FORCE_PLANKS.getPlanks(), 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/force_planks_from_log"));
 		MultiOutputRecipeBuilder.grinding(tag(ForceTags.BlockItems.FORCE_FURNACES.item()), 1.0F, 0.1F, 400)
 				.result(ForceRegistry.FORCE_INGOT.get(), 3)
 				.secondaryResult(Items.IRON_INGOT, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/ingots_from_force_furnace"));
 
 		//Flint
 		MultiOutputRecipeBuilder.grinding(tag(Tags.BlockItems.GRAVELS.item()), 1.0F, 0.1F, 400)
 				.result(Items.FLINT, 1)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/flint_from_gravel"));
 		//Iron
 		MultiOutputRecipeBuilder.grinding(Items.IRON_DOOR, 1.0F, 0.1F, 400)
 				.result(Items.IRON_INGOT, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/iron_ingot_from_door"));
 		//Paper
 		MultiOutputRecipeBuilder.grinding(Items.BOOK, 1.0F, 0.1F, 400)
 				.result(Items.PAPER, 3)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/paper_from_book"));
 
 		//String
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.WOOL), 1.0F, 0.1F, 400)
 				.result(Items.STRING, 4)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/string_from_wool"));
 		MultiOutputRecipeBuilder.grinding(tag(ItemTags.WOOL_CARPETS), 1.0F, 0.1F, 400)
 				.result(Items.STRING, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/string_from_wool_carpet"));
 
 		//Pressure plates
 		MultiOutputRecipeBuilder.grinding(Items.STONE_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.STONE, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/stone_from_pressure_plate"));
 		MultiOutputRecipeBuilder.grinding(Items.LIGHT_WEIGHTED_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.GOLD_INGOT, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/gold_ingot_from_light_weighted_pressure_plate"));
 		MultiOutputRecipeBuilder.grinding(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, 1.0F, 0.1F, 400)
 				.result(Items.IRON_INGOT, 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/iron_ingot_from_heavy_weighted_pressure_plate"));
 
 		//Sand
 		MultiOutputRecipeBuilder.grinding(Items.SANDSTONE, 1.0F, 0.1F, 400)
 				.result(Items.SAND, 1)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/sand_from_sandstone"));
 		MultiOutputRecipeBuilder.grinding(Items.RED_SANDSTONE, 1.0F, 0.1F, 400)
 				.result(Items.RED_SAND, 1)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/sand_from_red_sandstone"));
 		MultiOutputRecipeBuilder.grinding(tag(Tags.BlockItems.COBBLESTONES_NORMAL.item()), 1.0F, 0.1F, 400)
 				.result(Items.COBBLESTONE, 1)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/sand_from_cobblestone"));
 
 		//Cobblestone
 		MultiOutputRecipeBuilder.grinding(Items.FURNACE, 1.0F, 0.1F, 400)
 				.result(Items.COBBLESTONE, 8)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/cobblestone_from_furnace"));
 
 		//Bacon
 		MultiOutputRecipeBuilder.grinding(Items.PORKCHOP, 1.0F, 0.1F, 400)
 				.result(ForceRegistry.RAW_BACON.get(), 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/raw_bacon_from_porkchop"));
 		MultiOutputRecipeBuilder.grinding(Items.COOKED_PORKCHOP, 1.0F, 0.1F, 400)
 				.result(ForceRegistry.COOKED_BACON.get(), 2)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/cooked_bacon_from_cooked_porkchop"));
 
 		//Powder
 		MultiOutputRecipeBuilder.grinding(tag(Tags.Items.RODS_BLAZE), 1.0F, 0.1F, 400)
 				.result(Items.BLAZE_POWDER, 6)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/blaze_powder_from_blaze_rod"));
 		MultiOutputRecipeBuilder.grinding(tag(Tags.Items.BONES), 1.0F, 0.1F, 400)
 				.result(Items.BONE_MEAL, 5)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/bone_meal_from_bone"));
 		MultiOutputRecipeBuilder.grinding(tag(Tags.Items.FEATHERS), 1.0F, 0.1F, 400)
 				.result(ForceRegistry.FEATHER_DUST, 1)
-				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE))
+				.unlockedBy("has_core", has(ForceRegistry.GRINDING_CORE.asItem()))
 				.save(output, key("grinding/feather_dust_from_feathers"));
 	}
 
@@ -1259,9 +1259,9 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.define('B', ForceRegistry.MOB_INGOT_BLACK)
 				.define('G', ForceRegistry.MOB_INGOT_LIGHT_GRAY)
 				.define('C', ForceRegistry.UPGRADE_CORE)
-				.unlockedBy("has_black_ingot", has(ForceRegistry.MOB_INGOT_BLACK))
-				.unlockedBy("has_light_gray_ingot", has(ForceRegistry.MOB_INGOT_LIGHT_GRAY))
-				.unlockedBy("has_upgrade_core", has(ForceRegistry.UPGRADE_CORE))
+				.unlockedBy("has_black_ingot", has(ForceRegistry.MOB_INGOT_BLACK.asItem()))
+				.unlockedBy("has_light_gray_ingot", has(ForceRegistry.MOB_INGOT_LIGHT_GRAY.asItem()))
+				.unlockedBy("has_upgrade_core", has(ForceRegistry.UPGRADE_CORE.asItem()))
 				.save(output);
 	}
 

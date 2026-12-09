@@ -4,10 +4,8 @@ import com.mrbysco.forcecraft.client.ClientHandler;
 import com.mrbysco.forcecraft.client.model.CreeperTotModel;
 import com.mrbysco.forcecraft.client.state.CreeperTotRenderState;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.monster.creeper.CreeperModel;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.EnergySwirlLayer;
-import net.minecraft.client.renderer.entity.state.CreeperRenderState;
 import net.minecraft.resources.Identifier;
 
 public class CreeperTotPowerLayer extends EnergySwirlLayer<CreeperTotRenderState, CreeperTotModel> {
@@ -16,7 +14,7 @@ public class CreeperTotPowerLayer extends EnergySwirlLayer<CreeperTotRenderState
 
 	public CreeperTotPowerLayer(RenderLayerParent<CreeperTotRenderState, CreeperTotModel> renderer, EntityModelSet modelSet) {
 		super(renderer);
-		this.model = new CreeperTotModel(modelSet.bakeLayer(ClientHandler.CREEPER_TOT_ARMOR));
+		this.model = new CreeperTotModel(modelSet.bakeLayer(ClientHandler.CREEPER_TOT_ARMOR_LAYER));
 	}
 
 	@Override

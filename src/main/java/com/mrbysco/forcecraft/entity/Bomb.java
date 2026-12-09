@@ -149,7 +149,7 @@ public class Bomb extends Entity implements TraceableEntity {
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		this.setFuse(input.getIntOr("fuse", DEFAULT_FUSE_TIME));
-		this.explosionPower = Mth.clamp(input.getFloatOr("explosion_power", DEFAULT_EXPLOSION_POWER), 0.0F, 128.0F);
+		this.explosionPower = Math.clamp(input.getFloatOr("explosion_power", DEFAULT_EXPLOSION_POWER), 0.0F, 128.0F);
 		this.owner = EntityReference.read(input, "owner");
 	}
 

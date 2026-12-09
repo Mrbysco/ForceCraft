@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 public class BombRenderer extends EntityRenderer<Bomb, BombRenderState> {
 	private static final Identifier BOMB_TEXTURE = Reference.modLoc("textures/entity/bomb/bomb.png");
@@ -23,7 +22,7 @@ public class BombRenderer extends EntityRenderer<Bomb, BombRenderState> {
 
 	public BombRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		this.model = new BombModel(context.bakeLayer(ClientHandler.BOMB));
+		this.model = new BombModel(context.bakeLayer(ClientHandler.BOMB_LAYER));
 	}
 
 	@Override
@@ -41,7 +40,7 @@ public class BombRenderer extends EntityRenderer<Bomb, BombRenderState> {
 		float fuse = state.fuseRemainingInTicks;
 		if (state.fuseRemainingInTicks < 10.0F) {
 			float g = 1.0F - state.fuseRemainingInTicks / 10.0F;
-			g = Mth.clamp(g, 0.0F, 1.0F);
+			g = Math.clamp(g, 0.0F, 1.0F);
 			g *= g;
 			g *= g;
 			float s = 1.0F + g * 0.3F;

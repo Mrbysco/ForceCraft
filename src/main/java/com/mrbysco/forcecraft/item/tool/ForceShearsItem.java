@@ -39,7 +39,7 @@ public class ForceShearsItem extends ShearsItem {
 	private static final int SET_FIRE_TIME = 10;
 
 	public ForceShearsItem(Properties properties) {
-		super(properties.component(DataComponents.TOOL, createToolProperties()));
+		super(properties.delayedComponent(DataComponents.TOOL, ShearsItem::createToolProperties));
 	}
 
 	private static final Item[] WOOL = {Items.WOOL.red(), Items.WOOL.blue(), Items.WOOL.black(), Items.WOOL.blue(), Items.WOOL.brown(), Items.WOOL.white(), Items.WOOL.orange(), Items.WOOL.magenta(), Items.WOOL.lightBlue(), Items.WOOL.yellow(), Items.WOOL.lime(), Items.WOOL.pink(), Items.WOOL.gray(), Items.WOOL.lightGray(),

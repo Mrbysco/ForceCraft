@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import org.jspecify.annotations.Nullable;
 
@@ -53,7 +54,7 @@ public class ForceBrickReg {
 		String colorName = color != null ? color.getName() : "";
 
 		this.brick = ForceRegistry.BLOCKS.registerBlock(prefix + colorName, Block::new, () ->
-			BlockBehaviour.Properties.of().mapColor(color != null ? color : DyeColor.YELLOW)
+			BlockBehaviour.Properties.of().mapColor(color != null ? MapColor.DYE_TO_DEFAULT_COLOR.pick(color) : MapColor.COLOR_YELLOW)
 					.strength(2.0F, 12.0F).requiresCorrectToolForDrops()
 		);
 		ForceRegistry.ITEMS.registerSimpleBlockItem(this.brick);

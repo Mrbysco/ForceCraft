@@ -70,7 +70,7 @@ public class TransmutationRecipeBuilder implements RecipeBuilder {
 				RecipeBuilder.createCraftingCommonInfo(true),
 				RecipeBuilder.createCraftingBookInfo(category, group),
 				result,
-				List.of(Ingredient.of(ForceRegistry.FORCE_ROD), input)
+				List.of(Ingredient.of(ForceRegistry.FORCE_ROD.asItem()), input)
 		);
 		output.accept(id, recipe, advancementBuilder.build(output, id, category));
 	}

@@ -2,6 +2,7 @@ package com.mrbysco.forcecraft.client.util;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.block.FluidStateModelSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -34,7 +35,7 @@ public class RenderHelper {
 		graphics.enableScissor(left, (int) (bottom - tankLevel), left + 16, bottom);
 		int count = (int) Math.ceil(tankLevel / 16.0);
 		for (int i = 0; i < count; i++) {
-			graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, left, bottom - 16 * (i + 1), 16, 16, tint);
+			graphics.blitSprite(GuiPipeline.TEXTURED, sprite, left, bottom - 16 * (i + 1), 16, 16, tint);
 		}
 		graphics.disableScissor();
 	}

@@ -179,7 +179,7 @@ public class ForceModelProvider extends ModelProvider {
 						Optional.of(new Material(Identifier.withDefaultNamespace("item/bucket"))),
 						Optional.of(new Material(Identifier.fromNamespaceAndPath("neoforge", "item/mask/bucket_fluid"))),
 						Optional.empty()
-				), ForceFluids.FORCE_FLUID_SOURCE.get(), false, true, false
+				), ForceFluids.FORCE_FLUID.get(), false, true, false
 		));
 	}
 

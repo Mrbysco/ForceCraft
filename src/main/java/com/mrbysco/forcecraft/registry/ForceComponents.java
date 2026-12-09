@@ -82,13 +82,13 @@ public class ForceComponents {
 	public static final Supplier<DataComponentType<BowMode>> BOW_MODE = COMPONENT_TYPE.register("bow_mode", () ->
 			DataComponentType.<BowMode>builder()
 					.persistent(BowMode.CODEC)
-					.networkSynchronized(ByteBufCodecs.fromCodec(BowMode.CODEC))
+					.networkSynchronized(BowMode.STREAM_CODEC)
 					.build());
 
 	public static final Supplier<DataComponentType<TimeMode>> TIME_MODE = COMPONENT_TYPE.register("time_mode", () ->
 			DataComponentType.<TimeMode>builder()
 					.persistent(TimeMode.CODEC)
-					.networkSynchronized(ByteBufCodecs.fromCodec(TimeMode.CODEC))
+					.networkSynchronized(TimeMode.STREAM_CODEC)
 					.build());
 
 	public static final Supplier<DataComponentType<EnderData>> ENDER_DATA = COMPONENT_TYPE.register("ender_data", () ->

@@ -145,7 +145,7 @@ public class ForceLanguageProvider extends LanguageProvider {
 		addItem(ForceRegistry.SPEED_CORE, "Speed Core");
 
 		add(ForceRegistry.FORCE_FLUID_BLOCK.get(), "Liquid Force");
-		add(ForceFluids.FORCE_TYPE.get().getDescriptionId(), "Liquid Force");
+		add(ForceFluids.FORCE_FLUID.get().getDescriptionId(), "Liquid Force");
 		add("fluid.forcecraft.fluid_force_source", "Liquid Force");
 
 		for (ForceBrickReg brickReg : ForceRegistry.getBricks()) {

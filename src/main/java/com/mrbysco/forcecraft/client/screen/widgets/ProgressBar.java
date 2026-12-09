@@ -1,7 +1,7 @@
 package com.mrbysco.forcecraft.client.screen.widgets;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public class ProgressBar {
@@ -61,31 +61,31 @@ public class ProgressBar {
 	public void draw(GuiGraphicsExtractor guiGraphics) {
 		switch (direction) {
 			case DIAGONAL_UP_LEFT -> {
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, positionX, positionY, width - getAdjustedWidth(), height - getAdjustedHeight(), 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, positionX, positionY, width - getAdjustedWidth(), height - getAdjustedHeight(), 256, 256);
 			}
 			case DIAGONAL_UP_RIGHT -> {
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX + getAdjustedWidth(), positionY, positionX + getAdjustedWidth(), positionY, width - getAdjustedWidth(), height - getAdjustedHeight(), 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX + getAdjustedWidth(), positionY, positionX + getAdjustedWidth(), positionY, width - getAdjustedWidth(), height - getAdjustedHeight(), 256, 256);
 			}
 			case DIAGONAL_DOWN_LEFT -> {
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY + getAdjustedHeight(), positionX, positionY + getAdjustedHeight(), width - getAdjustedWidth(), height - getAdjustedHeight(), 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY + getAdjustedHeight(), positionX, positionY + getAdjustedHeight(), width - getAdjustedWidth(), height - getAdjustedHeight(), 256, 256);
 			}
 			case DIAGONAL_DOWN_RIGHT ->
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, getAdjustedWidth(), getAdjustedHeight(), 256, 256);
+					guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, getAdjustedWidth(), getAdjustedHeight(), 256, 256);
 			case DOWN_TO_UP -> //the only one that gets used
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, height - getAdjustedHeight(), 256, 256);
+					guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, height - getAdjustedHeight(), 256, 256);
 			case LEFT_TO_RIGHT ->
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, getAdjustedWidth(), height, 256, 256);
+					guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, getAdjustedWidth(), height, 256, 256);
 			case RIGHT_TO_LEFT -> {
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
-				guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, positionX, positionY, width - getAdjustedWidth(), height, 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
+				guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, positionX, positionY, width - getAdjustedWidth(), height, 256, 256);
 			}
 			case UP_TO_DOWN ->
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, getAdjustedHeight(), 256, 256);
+					guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, getAdjustedHeight(), 256, 256);
 			default ->
-					guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
+					guiGraphics.blit(GuiPipeline.TEXTURED, texture, positionX, positionY, textureX, textureY, width, height, 256, 256);
 		}
 	}
 
