@@ -57,7 +57,7 @@ public class ClientHandler {
 	public static final ModelLayerLocation ENDERTOT_LAYER = new ModelLayerLocation(Reference.modLoc("endertot"), "main");
 	public static final ModelLayerLocation FAIRY_LAYER = new ModelLayerLocation(Reference.modLoc("fairy"), "main");
 
-	public static final DeferredRegister<PipelineModifier> PIPELINE_MODIFIERS = DeferredClientRegister.create(NeoForgeClientRegistries.Keys.RENDER_PIPELINE_MODIFIER, Reference.MOD_ID);
+	public static final DeferredRegister<PipelineModifier> PIPELINE_MODIFIERS = new DeferredClientRegister<>(NeoForgeClientRegistries.Keys.RENDER_PIPELINE_MODIFIER, Reference.MOD_ID);
 
 	public static final DeferredHolder<PipelineModifier, PipelineModifier> SILHOUTTE = PIPELINE_MODIFIERS.register("silhouette", () -> (pipeline, name) -> {
 		Identifier loc = pipeline.getLocation();
@@ -108,7 +108,7 @@ public class ClientHandler {
 	public static final DeferredHolder<?, ?> FORCE_ENGINE_BLOCK_ENTITY = BLOCKENTITY_RENDERS.registerRenderer(ForceRegistry.FORCE_ENGINE_BLOCK_ENTITY, EngineBER::new);
 
 
-	public static final DeferredRegister<MapCodec<? extends ItemTintSource>> ITEM_TINT_SOURCES = DeferredClientRegister.create(ClientRegistries.ITEM_TINT_SOURCE_TYPE, Reference.MOD_ID);
+	public static final DeferredRegister<MapCodec<? extends ItemTintSource>> ITEM_TINT_SOURCES = new DeferredClientRegister<>(ClientRegistries.ITEM_TINT_SOURCE_TYPE, Reference.MOD_ID);
 
 	public static final DeferredHolder<?, ?> ROD_COLOR = ITEM_TINT_SOURCES.register("rod_color", () -> RodColor.MAP_CODEC);
 
