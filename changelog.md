@@ -1,1 +1,1 @@
-* Initial port to 26.4
+* Fix some infuser guide issues (Silhouette, guide button, tooltips)
