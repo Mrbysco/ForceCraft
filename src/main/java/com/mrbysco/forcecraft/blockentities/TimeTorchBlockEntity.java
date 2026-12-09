@@ -65,32 +65,36 @@ public class TimeTorchBlockEntity extends BlockEntity {
 
 		BlockState blockState = this.level.getBlockState(pos);
 		if (blockState != null && !blockState.is(ForceTags.Blocks.TICKING_NOT_SUPPORTED)) {
-			Block block = blockState.getBlock();
-
-			if (block == null || block instanceof LiquidBlock || block instanceof TimeTorchBlock || block instanceof WallTimeTorchBlock || block == Blocks.AIR)
-				return;
-
+			if (isUnsupportedBlock(blockState)) return;
 			if (blockState.isRandomlyTicking() && !level.isClientSide) {
 				for (int i = 0; i < this.speed; i++) {
-					if (getLevel().getBlockState(pos) != blockState) break;
-					if (getLevel().random.nextBoolean())
-						blockState.randomTick((ServerLevel) this.level, pos, level.random);
+					BlockState currentState = level.getBlockState(pos);
+					if (!currentState.is(blockState.getBlock())) break;
+					if (this.level.random.nextBoolean())
+						currentState.randomTick((ServerLevel) this.level, pos, level.random);
 				}
 			}
 
 			BlockEntity blockEntity = level.getBlockEntity(pos);
 			if (blockEntity != null) {
-				for (int i = 0; i < this.speed; i++) {
-					if (blockEntity.isRemoved()) {
-						break;
-					}
-					BlockEntityTicker<BlockEntity> ticker = blockState.getTicker(level, (BlockEntityType<BlockEntity>) blockEntity.getType());
-					if (ticker != null) {
-						ticker.tick(level, pos, blockEntity.getBlockState(), blockEntity);
+				BlockEntityTicker<BlockEntity> ticker = blockState.getTicker(level, (BlockEntityType<BlockEntity>) blockEntity.getType());
+				if (ticker != null) {
+					for (int i = 0; i < this.speed; i++) {
+						if (blockEntity.isRemoved()) {
+							break;
+						}
+						BlockState currentState = level.getBlockState(pos);
+						if (!currentState.is(blockState.getBlock())) break;
+						ticker.tick(level, pos, currentState, blockEntity);
 					}
 				}
 			}
 		}
+	}
+
+	private boolean isUnsupportedBlock(BlockState state) {
+		Block block = state.getBlock();
+		return block instanceof LiquidBlock || block instanceof TimeTorchBlock || block instanceof WallTimeTorchBlock || block == Blocks.AIR;
 	}
 
 	@Override
