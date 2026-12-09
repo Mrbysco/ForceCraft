@@ -219,18 +219,15 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 			}
 			graphics.text(minecraft.font, header, this.leftPos, this.topPos + 28, ARGB.opaque(5592405), false);
 		}
-//		extractTooltip(graphics, mouseX, mouseY);
 	}
-
-//	@Override
-//	protected void extractTooltip(GuiGraphicsExtractor graphics) {
-//		if (guideShown) return;
-//		super.extractTooltip(graphics);
-//	}
 
 	@Override
 	protected void extractSlots(GuiGraphicsExtractor graphics) {
-		super.extractSlots(graphics);
+		if (guideShown) {
+			graphics.extractWithoutMouse(() -> super.extractSlots(graphics));
+		} else {
+			super.extractSlots(graphics);
+		}
 		for (Slot slot : this.menu.slots) {
 			if (slot instanceof InfuserMenu.UnlockableSlot unlockableSlot && unlockableSlot.isLocked()) {
 				graphics.fill(this.leftPos + slot.x, this.topPos + slot.y, this.leftPos + slot.x + 16, this.topPos + slot.y + 16, ARGB.color(100, 0, 0, 0));
@@ -246,6 +243,13 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		for (Button button : new Button[]{buttonGuide, buttonInfuse, buttonGuideLeft, buttonGuideRight, buttonGuideClose}) {
+			if (button.isVisible() && button.active && button.isMouseOver(event.x(), event.y())
+					&& button.mouseClicked(event, doubleClick)) {
+				return true;
+			}
+		}
+
 		if (guideShown) {
 			for (int i = 0; i < ENTRIES_PER_PAGE; i++) {
 				int offset = i * 23;
