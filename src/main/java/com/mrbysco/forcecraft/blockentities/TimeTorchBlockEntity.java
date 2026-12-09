@@ -127,11 +127,4 @@ public class TimeTorchBlockEntity extends BlockEntity {
 	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
 		this.loadAdditional(tag, registries);
 	}
-
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		this.saveAdditional(tag, this.level.registryAccess());
-		return tag;
-	}
 }
