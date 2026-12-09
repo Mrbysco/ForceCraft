@@ -12,6 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.ScaledWidgetSprites;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -39,21 +40,29 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 	private final Identifier TEXTURE = Reference.modLoc("textures/gui/container/forceinfuser.png");
 	private static final Identifier UNKNOWN_BLOCK = Reference.modLoc("infuser/unknown_block");
 
-	private static final WidgetSprites GUIDE = new WidgetSprites(
-			Reference.modLoc("infuser/guide"),
-			Reference.modLoc("infuser/guide_highlight")
+	private static final ScaledWidgetSprites GUIDE = new ScaledWidgetSprites(
+			new WidgetSprites(
+					Reference.modLoc("infuser/guide"),
+					Reference.modLoc("infuser/guide_highlight")
+			), 13, 13
 	);
-	private static final WidgetSprites CLOSE_GUIDE = new WidgetSprites(
-			Reference.modLoc("infuser/close_guide"),
-			Reference.modLoc("infuser/close_guide_highlight")
+	private static final ScaledWidgetSprites CLOSE_GUIDE = new ScaledWidgetSprites(
+			new WidgetSprites(
+					Reference.modLoc("infuser/close_guide"),
+					Reference.modLoc("infuser/close_guide_highlight")
+			), 13, 13
 	);
-	private static final WidgetSprites ARROW_RIGHT = new WidgetSprites(
-			Reference.modLoc("infuser/arrow_right"),
-			Reference.modLoc("infuser/arrow_right_highlight")
+	private static final ScaledWidgetSprites ARROW_RIGHT = new ScaledWidgetSprites(
+			new WidgetSprites(
+					Reference.modLoc("infuser/arrow_right"),
+					Reference.modLoc("infuser/arrow_right_highlight")
+			), 13, 13
 	);
-	private static final WidgetSprites ARROW_LEFT = new WidgetSprites(
-			Reference.modLoc("infuser/arrow_left"),
-			Reference.modLoc("infuser/arrow_left_highlight")
+	private static final ScaledWidgetSprites ARROW_LEFT = new ScaledWidgetSprites(
+			new WidgetSprites(
+					Reference.modLoc("infuser/arrow_left"),
+					Reference.modLoc("infuser/arrow_left_highlight")
+			), 13, 13
 	);
 
 	private Button buttonInfuse;
@@ -89,7 +98,7 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		int y = 16;
 
 		buttonGuide = this.addRenderableWidget(new ImageButton(leftPos + x, topPos + y, btnSize, btnSize,
-				GUIDE, (button) -> {
+				GUIDE.sprites(), (button) -> {
 			refreshGuideEntries();
 			guidePage = 0;
 			selectedEntry = -1;
@@ -100,7 +109,7 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		y = 101;
 
 		buttonInfuse = this.addRenderableWidget(new ImageButton(leftPos + x, topPos + y, btnSize, btnSize,
-				ARROW_RIGHT, (button) -> {
+				ARROW_RIGHT.sprites(), (button) -> {
 			ItemStack bookStack = menu.getBlockEntity().getBookInSlot();
 			if (bookStack.isEmpty()) {
 				this.inventory.player.sendSystemMessage(Component.translatable("gui.forcecraft.infuser.nobook"));
@@ -114,7 +123,7 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		x = 140;
 		y = 25;
 		buttonGuideLeft = this.addWidget(new ImageButton(leftPos + x, topPos + y, btnSize, btnSize,
-				ARROW_LEFT, (button) -> {
+				ARROW_LEFT.sprites(), (button) -> {
 			if (guidePage > 0) {
 				guidePage--;
 				selectedEntry = -1;
@@ -122,10 +131,11 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		}, Component.empty()));
 		buttonGuideLeft.setTooltip(Tooltip.create(Component.translatable("gui.forcecraft.infuser.button.left")));
 		buttonGuideLeft.active = false;
+		buttonGuideLeft.setVisible(false);
 
 		x = 155;
 		buttonGuideRight = this.addWidget(new ImageButton(leftPos + x, topPos + y, btnSize, btnSize,
-				ARROW_RIGHT, (button) -> {
+				ARROW_RIGHT.sprites(), (button) -> {
 			if (guidePage < guideMaxPage) {
 				guidePage++;
 				selectedEntry = -1;
@@ -133,14 +143,16 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		}, Component.empty()));
 		buttonGuideRight.setTooltip(Tooltip.create(Component.translatable("gui.forcecraft.infuser.button.right")));
 		buttonGuideRight.active = false;
+		buttonGuideRight.setVisible(false);
 
 		x = 170;
 		buttonGuideClose = this.addWidget(new ImageButton(leftPos + x, topPos + y, btnSize, btnSize,
-				CLOSE_GUIDE, (button) -> {
+				CLOSE_GUIDE.sprites(), (button) -> {
 			setGuideShown(false);
 		}, Component.empty()));
 		buttonGuideClose.setTooltip(Tooltip.create(Component.translatable("gui.forcecraft.infuser.button.close_guide")));
 		buttonGuideClose.active = false;
+		buttonGuideClose.setVisible(false);
 
 		setGuideShown(guideShown);
 	}
@@ -148,8 +160,11 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 	private void setGuideShown(boolean shown) {
 		this.guideShown = shown;
 		this.buttonGuideLeft.active = shown;
+		this.buttonGuideLeft.setVisible(shown);
 		this.buttonGuideRight.active = shown;
+		this.buttonGuideRight.setVisible(shown);
 		this.buttonGuideClose.active = shown;
+		this.buttonGuideClose.setVisible(shown);
 	}
 
 	@Override
