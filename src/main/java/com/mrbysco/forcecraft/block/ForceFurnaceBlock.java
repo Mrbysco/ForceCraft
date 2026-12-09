@@ -39,7 +39,7 @@ public class ForceFurnaceBlock extends AbstractFurnaceBlock {
 		BlockEntity blockentity = level.getBlockEntity(pos);
 		if (blockentity instanceof ForceFurnaceBlockEntity furnaceBE) {
 			if (!level.isClientSide()) {
-				player.openMenu(furnaceBE, pos);
+				player.openMenu(furnaceBE);
 			}
 			player.awardStat(Stats.INTERACT_WITH_FURNACE);
 		}

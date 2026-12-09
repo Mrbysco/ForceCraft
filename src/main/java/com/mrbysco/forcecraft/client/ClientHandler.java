@@ -43,7 +43,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.pipeline.PipelineModifier;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -57,7 +57,7 @@ public class ClientHandler {
 	public static final ModelLayerLocation ENDERTOT_LAYER = new ModelLayerLocation(Reference.modLoc("endertot"), "main");
 	public static final ModelLayerLocation FAIRY_LAYER = new ModelLayerLocation(Reference.modLoc("fairy"), "main");
 
-	public static final DeferredRegister<PipelineModifier> PIPELINE_MODIFIERS = new DeferredClientRegister<>(NeoForgeClientRegistries.Keys.RENDER_PIPELINE_MODIFIER, Reference.MOD_ID);
+	public static final DeferredRegister<PipelineModifier> PIPELINE_MODIFIERS = DeferredRegister.create(NeoForgeClientRegistries.Keys.RENDER_PIPELINE_MODIFIER, Reference.MOD_ID);
 
 	public static final DeferredHolder<PipelineModifier, PipelineModifier> SILHOUTTE = PIPELINE_MODIFIERS.register("silhouette", () -> (pipeline, name) -> {
 		Identifier loc = pipeline.getLocation();
@@ -71,7 +71,7 @@ public class ClientHandler {
 		return pipeline;
 	});
 
-	public static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(Reference.MOD_ID);
+	public static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(Reference.MOD_ID);
 
 	public static final DeferredHolder<?, ?> FORCE_ENGINE = MENU_SCREENS.registerScreen(ForceMenus.FORCE_ENGINE, ForceEngineScreen::new);
 	public static final DeferredHolder<?, ?> INFUSER = MENU_SCREENS.registerScreen(ForceMenus.INFUSER, InfuserScreen::new);
@@ -90,7 +90,7 @@ public class ClientHandler {
 //		event.registerLayerDefinition(FAIRY, FairyModel::createBodyLayer);
 	}
 
-	public static final DeferredClientRegister.EntityRenderers ENTITY_RENDERS = new DeferredClientRegister.EntityRenderers(Reference.MOD_ID);
+	public static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERS = DependentDeferredRegister.createEntityRenderers(Reference.MOD_ID);
 
 	public static DeferredHolder<?, ?> BOMB = ENTITY_RENDERS.registerRenderer(ForceEntities.BOMB, BombRenderer::new);
 	public static DeferredHolder<?, ?> FORCE_ARROW = ENTITY_RENDERS.registerRenderer(ForceEntities.FORCE_ARROW, IceArrowRenderer::new);
@@ -103,12 +103,12 @@ public class ClientHandler {
 	public static DeferredHolder<?, ?> ANGRY_ENDERMAN = ENTITY_RENDERS.registerRenderer(ForceEntities.ANGRY_ENDERMAN, EndermanRenderer::new);
 
 
-	public static final DeferredClientRegister.BlockEntityRenderers BLOCKENTITY_RENDERS = new DeferredClientRegister.BlockEntityRenderers(Reference.MOD_ID);
+	public static final DependentDeferredRegister.BlockEntityRenderers BLOCKENTITY_RENDERS = DependentDeferredRegister.createBlockEntityRenderers(Reference.MOD_ID);
 
 	public static final DeferredHolder<?, ?> FORCE_ENGINE_BLOCK_ENTITY = BLOCKENTITY_RENDERS.registerRenderer(ForceRegistry.FORCE_ENGINE_BLOCK_ENTITY, EngineBER::new);
 
 
-	public static final DeferredRegister<MapCodec<? extends ItemTintSource>> ITEM_TINT_SOURCES = new DeferredClientRegister<>(ClientRegistries.ITEM_TINT_SOURCE_TYPE, Reference.MOD_ID);
+	public static final DeferredRegister<MapCodec<? extends ItemTintSource>> ITEM_TINT_SOURCES = DeferredRegister.create(ClientRegistries.ITEM_TINT_SOURCE_TYPE, Reference.MOD_ID);
 
 	public static final DeferredHolder<?, ?> ROD_COLOR = ITEM_TINT_SOURCES.register("rod_color", () -> RodColor.MAP_CODEC);
 

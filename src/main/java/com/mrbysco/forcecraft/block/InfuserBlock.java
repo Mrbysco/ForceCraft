@@ -88,7 +88,7 @@ public class InfuserBlock extends BaseEntityBlock {
 		} else {
 			BlockEntity blockentity = level.getBlockEntity(pos);
 			if (blockentity instanceof InfuserBlockEntity infuserBE) {
-				player.openMenu(infuserBE, pos);
+				player.openMenu(infuserBE);
 			}
 
 			return InteractionResult.CONSUME;

@@ -8,6 +8,7 @@ import com.mrbysco.forcecraft.storage.PackStorage;
 import com.mrbysco.forcecraft.storage.StorageManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
@@ -15,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -23,14 +25,13 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
 
 public class ForcePackItem extends Item {
-    public ForcePackItem(Properties properties) {
-        super(properties);
-    }
+	public ForcePackItem(Properties properties) {
+		super(properties);
+	}
 
 	@Override
 	@NotNull
@@ -44,7 +45,7 @@ public class ForcePackItem extends Item {
 		} else {
 			if (!level.isClientSide()) {
 				PackStorage data = StorageManager.getOrCreatePack(stack);
-				playerIn.openMenu(Objects.requireNonNull(getContainer(stack, data.getInventory())), buf -> buf.writeInt(data.getInventory().getUpgrades()));
+				playerIn.openMenu(getContainer(stack, data.getInventory()));
 			}
 		}
 		// If it doesn't, nothing bad happens
@@ -55,7 +56,15 @@ public class ForcePackItem extends Item {
 	public MenuProvider getContainer(ItemStack stack, PackStackHandler handler) {
 		return new SimpleMenuProvider((id, playerInv, player) -> new ForcePackMenu(id, playerInv, handler),
 				stack.has(DataComponents.CUSTOM_NAME) ? ((MutableComponent) stack.getHoverName()).withStyle(ChatFormatting.BLACK) :
-						Component.translatable(Reference.MOD_ID + ".container.pack"));
+						Component.translatable(Reference.MOD_ID + ".container.pack")) {
+			@Override
+			public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+				super.writeClientSideData(menu, buffer);
+				if (menu instanceof ForcePackMenu forcePackMenu) {
+					buffer.writeInt(forcePackMenu.getUpgrades());
+				}
+			}
+		};
 	}
 
 	@Override

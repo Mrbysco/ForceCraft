@@ -87,7 +87,7 @@ public class ForceEngineBlock extends DirectionalBlock implements EntityBlock {
 		} else {
 			BlockEntity blockentity = level.getBlockEntity(pos);
 			if (blockentity instanceof ForceEngineBlockEntity engineBE) {
-				player.openMenu(engineBE, pos);
+				player.openMenu(engineBE);
 			}
 
 			return InteractionResult.CONSUME;
