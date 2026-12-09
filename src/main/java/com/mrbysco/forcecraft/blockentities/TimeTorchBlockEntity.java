@@ -76,17 +76,29 @@ public class TimeTorchBlockEntity extends BlockEntity {
 					if (getLevel().random.nextBoolean())
 						blockState.randomTick((ServerLevel) this.level, pos, level.random);
 				}
+				blockState = this.level.getBlockState(pos);
+				if (blockState.is(ForceTags.Blocks.TICKING_NOT_SUPPORTED)) {
+					return;
+				}
+				block = blockState.getBlock();
+				if (block instanceof LiquidBlock || block instanceof TimeTorchBlock || block instanceof WallTimeTorchBlock || block == Blocks.AIR) {
+					return;
+				}
 			}
 
 			BlockEntity blockEntity = level.getBlockEntity(pos);
-			if (blockEntity != null) {
-				for (int i = 0; i < this.speed; i++) {
-					if (blockEntity.isRemoved()) {
-						break;
-					}
-					BlockEntityTicker<BlockEntity> ticker = blockState.getTicker(level, (BlockEntityType<BlockEntity>) blockEntity.getType());
-					if (ticker != null) {
-						ticker.tick(level, pos, blockEntity.getBlockState(), blockEntity);
+			if (blockEntity != null && !blockEntity.isRemoved()) {
+				BlockEntityTicker<BlockEntity> ticker = blockState.getTicker(level, (BlockEntityType<BlockEntity>) blockEntity.getType());
+				if (ticker != null) {
+					for (int i = 0; i < this.speed; i++) {
+						if (blockEntity.isRemoved()) {
+							break;
+						}
+						BlockState currentState = level.getBlockState(pos);
+						if (!currentState.is(blockState.getBlock())) {
+							break;
+						}
+						ticker.tick(level, pos, currentState, blockEntity);
 					}
 				}
 			}
@@ -126,12 +138,5 @@ public class TimeTorchBlockEntity extends BlockEntity {
 	@Override
 	public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
 		this.loadAdditional(tag, registries);
-	}
-
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		this.saveAdditional(tag, this.level.registryAccess());
-		return tag;
 	}
 }

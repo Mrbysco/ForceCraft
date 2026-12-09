@@ -483,13 +483,6 @@ public class InfuserBlockEntity extends BlockEntity implements MenuProvider, Con
 		this.loadAdditional(tag, registries);
 	}
 
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		this.saveAdditional(tag, this.level.registryAccess());
-		return tag;
-	}
-
 	public ItemStackHandler getItemHandler(@Nullable Direction facing) {
 		return handler;
 	}

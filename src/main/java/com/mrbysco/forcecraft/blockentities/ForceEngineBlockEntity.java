@@ -529,13 +529,6 @@ public class ForceEngineBlockEntity extends BlockEntity implements MenuProvider 
 		this.loadAdditional(tag, registries);
 	}
 
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		this.saveAdditional(tag, this.level.registryAccess());
-		return tag;
-	}
-
 	private void refreshClient() {
 		setChanged();
 		if (level != null) {
