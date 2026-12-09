@@ -218,7 +218,7 @@ public class InfuserScreen extends AbstractContainerScreen<InfuserMenu> {
 		super.extractSlots(graphics);
 		for (Slot slot : this.menu.slots) {
 			if (slot instanceof InfuserMenu.UnlockableSlot unlockableSlot && unlockableSlot.isLocked()) {
-				graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, ARGB.color(100, 0, 0, 0));
+				graphics.fill(this.leftPos + slot.x, this.topPos + slot.y, this.leftPos + slot.x + 16, this.topPos + slot.y + 16, ARGB.color(100, 0, 0, 0));
 			}
 		}
 	}
