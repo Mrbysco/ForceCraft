@@ -1,1 +1,1 @@
-* Remove leftover debug message when a Chu Chu entity spawns
+* Check for state changes while ticking using a Time Torch
