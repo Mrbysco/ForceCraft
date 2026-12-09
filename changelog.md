@@ -1,1 +1,1 @@
-* Fix some infuser guide issues (Silhouette, guide button, tooltips)
+* Update to support NeoForge `26.4.0.4-beta`
