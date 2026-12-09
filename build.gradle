@@ -113,7 +113,7 @@ repositories {
 
 dependencies {
     compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge-api:${jei_version}"
-//    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
+    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
 
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
 //    localRuntime "top.theillusivec4.curios:curios-neoforge:${curios_version}"
