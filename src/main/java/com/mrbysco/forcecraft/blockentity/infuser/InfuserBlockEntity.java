@@ -21,8 +21,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -548,17 +546,4 @@ public class InfuserBlockEntity extends BlockEntity implements MenuProvider {
 		}
 		return tag;
 	}
-
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(ForceCraft.LOGGER)) {
-			HolderLookup.Provider lookupProvider = this.level != null ? this.level.registryAccess() : VanillaRegistries.createWorldLookup();
-			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, lookupProvider);
-			this.saveAdditional(output);
-			tag.merge(output.buildResult());
-		}
-		return tag;
-	}
-
 }

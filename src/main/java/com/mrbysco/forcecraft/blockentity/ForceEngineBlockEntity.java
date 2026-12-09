@@ -10,8 +10,6 @@ import com.mrbysco.forcecraft.registry.ForceTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -466,18 +464,6 @@ public class ForceEngineBlockEntity extends BlockEntity implements MenuProvider 
 		CompoundTag tag = new CompoundTag();
 		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(ForceCraft.LOGGER)) {
 			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, registries);
-			this.saveAdditional(output);
-			tag.merge(output.buildResult());
-		}
-		return tag;
-	}
-
-	@Override
-	public CompoundTag getPersistentData() {
-		CompoundTag tag = new CompoundTag();
-		try (ProblemReporter.ScopedCollector problemreporter$scopedcollector = new ProblemReporter.ScopedCollector(ForceCraft.LOGGER)) {
-			HolderLookup.Provider lookupProvider = this.level != null ? this.level.registryAccess() : VanillaRegistries.createWorldLookup();
-			TagValueOutput output = TagValueOutput.createWithContext(problemreporter$scopedcollector, lookupProvider);
 			this.saveAdditional(output);
 			tag.merge(output.buildResult());
 		}
