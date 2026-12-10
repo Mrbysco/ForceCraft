@@ -26,7 +26,7 @@ public class ForceUpgradeTypes {
 			new RegistryBuilder<>(KEY).sync(true).create();
 
 	public static final DeferredRegister<MapCodec<? extends InfuserUpgrade>> TYPES =
-			DeferredRegister.create(UPGRADE_TYPES, Reference.MOD_ID);
+			DeferredRegister.create(KEY, Reference.MOD_ID);
 
 	public static final Supplier<MapCodec<LeveledUpgrade>> LEVELED = TYPES.register("leveled", () -> LeveledUpgrade.CODEC);
 	public static final Supplier<MapCodec<FlagUpgrade>> TOGGLE = TYPES.register("flag", () -> FlagUpgrade.CODEC);

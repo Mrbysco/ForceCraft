@@ -2,7 +2,6 @@ package com.mrbysco.forcecraft.mixin;
 
 import com.mrbysco.forcecraft.util.ForceUtil;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.EnchantmentMenu;
 import net.minecraft.world.inventory.MenuType;

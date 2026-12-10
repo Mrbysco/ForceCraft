@@ -22,7 +22,7 @@ side="BOTH"
 [[dependencies.forcecraft]]
 modId="neoforge"
 type="REQUIRED"
-versionRange="[26.4.0.4-beta,)"
+versionRange="[26.4.0.9-beta,)"
 ordering="NONE"
 side="BOTH"
 [[mixins]]

@@ -6,13 +6,10 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.EnumStreamCodec;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import top.theillusivec4.curios.api.common.DropRule;
 
 import java.util.function.Supplier;
 
