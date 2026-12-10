@@ -1,1 +1,1 @@
-* Update to support NeoForge `26.4.0.4-beta`
+* Recompile to support NeoForge `26.4.0.9-beta`
