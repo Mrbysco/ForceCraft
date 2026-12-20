@@ -5,6 +5,7 @@ import com.mrbysco.forcecraft.registry.ForceRegistry;
 import com.mrbysco.forcecraft.registry.helper.ForceBrickReg;
 import com.mrbysco.forcecraft.registry.helper.ForceFurnaceReg;
 import com.mrbysco.forcecraft.registry.helper.ForceTorchReg;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -233,8 +234,8 @@ public class ForceLootProvider {
 		}
 
 		@Override
-		protected Stream<EntityType<?>> getKnownEntityTypes() {
-			return ForceEntities.ENTITY_TYPES.getEntries().stream().map(DeferredHolder::get);
+		protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
+			return ForceEntities.ENTITY_TYPES.getEntries().stream().map(holder -> holder);
 		}
 	}
 }

@@ -43,16 +43,16 @@ public class ForceCraftDatagen {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(ForceLanguageProvider::new);
-		event.createProvider(ForceModelProvider::new);
-		event.createProvider(ForceSoundProvider::new);
+		event.addProvider(ForceLanguageProvider::new);
+		event.addProvider(ForceModelProvider::new);
+		event.addProvider(ForceSoundProvider::new);
 
-		event.createProvider(ForceFluidTagsProvider::new);
-		event.createProvider(ForceBlockTagsProvider::new);
-		event.createProvider(ForceItemTagsProvider::new);
-		event.createProvider(ForceEntityTypeTagsProvider::new);
-		event.createProvider(ForceDamageTypeTagProvider::new);
-		event.createProvider(ForceDataMapProvider::new);
-		event.createProvider(ForceLootModifierProvider::new);
+		event.addProvider(ForceFluidTagsProvider::new);
+		event.addProvider(ForceBlockTagsProvider::new);
+		event.addProvider(ForceItemTagsProvider::new);
+		event.addProvider(ForceEntityTypeTagsProvider::new);
+		event.addProvider(ForceDamageTypeTagProvider::new);
+		event.addProvider(ForceDataMapProvider::new);
+		event.addProvider(ForceLootModifierProvider::new);
 	}
 }
