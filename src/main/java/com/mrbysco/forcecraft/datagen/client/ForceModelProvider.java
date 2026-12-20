@@ -1,6 +1,5 @@
 package com.mrbysco.forcecraft.datagen.client;
 
-import com.mrbysco.forcecraft.Reference;
 import com.mrbysco.forcecraft.block.ForceEngineBlock;
 import com.mrbysco.forcecraft.client.tint.RodColor;
 import com.mrbysco.forcecraft.registry.ForceComponents;
@@ -40,7 +39,7 @@ import java.util.Optional;
 
 public class ForceModelProvider extends ModelProvider {
 	public ForceModelProvider(PackOutput packOutput) {
-		super(packOutput, Reference.MOD_ID);
+		super(packOutput);
 	}
 
 	private static final TextureSlot STONE = TextureSlot.create("stone");

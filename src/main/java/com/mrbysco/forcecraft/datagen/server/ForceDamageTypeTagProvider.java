@@ -1,6 +1,5 @@
 package com.mrbysco.forcecraft.datagen.server;
 
-import com.mrbysco.forcecraft.Reference;
 import com.mrbysco.forcecraft.registry.ForceDamageTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -11,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ForceDamageTypeTagProvider extends DamageTypeTagsProvider {
 	public ForceDamageTypeTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Reference.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

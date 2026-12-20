@@ -1,6 +1,5 @@
 package com.mrbysco.forcecraft.datagen.server;
 
-import com.mrbysco.forcecraft.Reference;
 import com.mrbysco.forcecraft.registry.ForceRegistry;
 import com.mrbysco.forcecraft.registry.ForceTags;
 import com.mrbysco.forcecraft.registry.helper.ForceBrickReg;
@@ -18,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ForceBlockTagsProvider extends BlockTagsProvider {
 	public ForceBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Reference.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

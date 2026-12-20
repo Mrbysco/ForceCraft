@@ -1,6 +1,5 @@
 package com.mrbysco.forcecraft.datagen.server;
 
-import com.mrbysco.forcecraft.Reference;
 import com.mrbysco.forcecraft.registry.ForceFluids;
 import com.mrbysco.forcecraft.registry.ForceTags;
 import net.minecraft.core.HolderLookup;
@@ -11,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ForceFluidTagsProvider extends FluidTagsProvider {
 	public ForceFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, Reference.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package com.mrbysco.forcecraft.datagen.server;
 
-import com.mrbysco.forcecraft.Reference;
 import com.mrbysco.forcecraft.loot.SmeltModifier;
 import com.mrbysco.forcecraft.registry.ForceTags;
 import net.minecraft.advancements.predicates.ItemPredicate;
@@ -18,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ForceLootModifierProvider extends GlobalLootModifierProvider {
 	public ForceLootModifierProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(packOutput, lookupProvider, Reference.MOD_ID);
+		super(packOutput, lookupProvider);
 	}
 
 	@Override

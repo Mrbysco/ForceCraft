@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 
 public class ForceLanguageProvider extends LanguageProvider {
 	public ForceLanguageProvider(PackOutput packOutput) {
-		super(packOutput, Reference.MOD_ID, Language.DEFAULT);
+		super(packOutput, Language.DEFAULT);
 	}
 
 	@Override
