@@ -300,8 +300,8 @@ public class ForceConfig {
 					.define("timeTorchLogging", true);
 
 			defaultTimeMode = builder
-					.comment("The default time mode for the Time Torch [Default: STOP]")
-					.defineEnum("defaultTimeMode", TimeMode.STOP);
+					.comment("The default time mode for the Time Torch [Default: FAST]")
+					.defineEnum("defaultTimeMode", TimeMode.FAST);
 
 			builder.pop();
 
