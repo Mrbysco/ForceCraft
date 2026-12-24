@@ -86,6 +86,8 @@ public class ForceTags {
 		public static final TagKey<Item> GEMS_FORCE = commonTag("gems/force");
 		public static final TagKey<Item> INGOTS_FORCE = commonTag("ingots/force");
 		public static final TagKey<Item> NUGGETS_FORCE = commonTag("nuggets/force");
+		public static final TagKey<Item> GEARS = commonTag("gears");
+		public static final TagKey<Item> GEARS_FORCE = commonTag("gears/force");
 		public static final TagKey<Item> RODS_FORCE = commonTag("rods/force");
 
 		private static TagKey<Item> commonTag(String name) {

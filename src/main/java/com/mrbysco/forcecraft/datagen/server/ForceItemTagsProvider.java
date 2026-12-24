@@ -65,6 +65,8 @@ public class ForceItemTagsProvider extends ItemTagsProvider {
 		this.tag(Tags.Items.INGOTS).addTag(ForceTags.Items.INGOTS_FORCE);
 		this.tag(ForceTags.Items.NUGGETS_FORCE).add(ForceRegistry.FORCE_NUGGET.get());
 		this.tag(Tags.Items.NUGGETS).addTag(ForceTags.Items.NUGGETS_FORCE);
+		this.tag(ForceTags.Items.GEARS_FORCE).add(ForceRegistry.FORCE_GEAR.get());
+		this.tag(ForceTags.Items.GEARS).addTag(ForceTags.Items.GEARS_FORCE);
 		this.tag(ForceTags.Items.RODS_FORCE).add(ForceRegistry.FORCE_STICK.get());
 
 		this.tag(ItemTags.MEAT).add(ForceRegistry.RAW_BACON.get(), ForceRegistry.COOKED_BACON.get());
