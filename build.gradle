@@ -175,6 +175,7 @@ if (System.getenv().CURSEFORGE_KEY) {
 
 //        mainFile.addRequirement()
         mainFile.addOptional("jei")
+        mainFile.addOptional("patchouli")
     }
 }
 
@@ -192,6 +193,7 @@ if (System.getenv().MODRINTH_KEY) {
 
         dependencies {
             optional.project "jei"
+            optional.project "patchouli"
         }
     }
 }
