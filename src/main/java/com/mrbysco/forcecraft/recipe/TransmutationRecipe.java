@@ -84,7 +84,14 @@ public class TransmutationRecipe extends NormalCraftingRecipe {
 						&& stack.getOrDefault(ForceComponents.TOME_EXPERIENCE, 0) < 100) {
 					return false;
 				}
-			} else if (!(stack.is(ForceRegistry.FORCE_ROD)) && stack.isDamaged()) {
+			} else if (stack.is(ForceRegistry.FORCE_ROD)) {
+				if (stack.has(ForceComponents.SIGHT) || stack.has(ForceComponents.CAMO)
+						|| stack.has(ForceComponents.TIME) || stack.has(ForceComponents.ENDER)
+						|| stack.has(ForceComponents.HEAT) || stack.has(ForceComponents.HEALING)
+						|| stack.has(ForceComponents.SPEED)) {
+					return false;
+				}
+			} else if (stack.isDamaged()) {
 				return false;
 			}
 			inputs.add(stack);
