@@ -2,6 +2,7 @@
   "advancements_tab": "forcecraft:root",
   "book_texture": "forcecraft:textures/gui/book.png",
   "creative_tab": "forcecraft:tab",
+  "custom_book_item": "forcecraft:book_of_mudora",
   "dont_generate_book": true,
   "filler_texture": "forcecraft:textures/gui/page_filler.png",
   "i18n": true,

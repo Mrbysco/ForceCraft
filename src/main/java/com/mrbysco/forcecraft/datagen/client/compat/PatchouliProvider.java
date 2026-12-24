@@ -1,8 +1,10 @@
 package com.mrbysco.forcecraft.datagen.client.compat;
 
 import com.mrbysco.forcecraft.Reference;
+import com.mrbysco.forcecraft.registry.ForceRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.item.ItemStackTemplate;
 import xyz.brassgoggledcoders.patchouliprovider.BookBuilder;
 import xyz.brassgoggledcoders.patchouliprovider.CategoryBuilder;
 import xyz.brassgoggledcoders.patchouliprovider.PatchouliBookProvider;
@@ -19,6 +21,7 @@ public class PatchouliProvider extends PatchouliBookProvider {
 	protected void addBooks(Consumer<BookBuilder> consumer, HolderLookup.Provider provider) {
 		BookBuilder bookBuilder = createBookBuilder("book_of_mudora", "item.forcecraft.book.name", "info.forcecraft.book.landing", provider)
 				.setSubtitle("info.forcecraft.book.subtitle")
+				.setCustomBookItem(new ItemStackTemplate(ForceRegistry.BOOK_OF_MUDORA.asItem()))
 				.setAdvancementsTab("forcecraft:root")
 				.setCreativeTab("forcecraft:tab")
 				.setBookTexture("forcecraft:textures/gui/book.png")

@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-24T02:35:17.7785736	Patchouli Book Provider
+// 26.1.2	2026-12-24T02:55:05.8715793	Patchouli Book Provider
 45c80f9c65149c85f93f5eb3f1342227d23b495e assets/forcecraft/patchouli_books/book_of_mudora/en_us/categories/getting_started.json
 6804d74842dbb85e74b613a3b7aff04836ae3bec assets/forcecraft/patchouli_books/book_of_mudora/en_us/entries/getting_started/force_engine.json
 b947272bacfd72284f02e56408fced0261ad3dfa assets/forcecraft/patchouli_books/book_of_mudora/en_us/entries/getting_started/force_furnace.json
@@ -8,4 +8,4 @@ b947272bacfd72284f02e56408fced0261ad3dfa assets/forcecraft/patchouli_books/book_
 c54ec6098797dcf02affd6a63324e4393799eb71 assets/forcecraft/patchouli_books/book_of_mudora/en_us/entries/getting_started/force_tree.json
 53ecf32f5a324fb7321f598af9dddab373950243 assets/forcecraft/patchouli_books/book_of_mudora/en_us/entries/getting_started/infuser.json
 318c821090bbbb870d2421299559188618a2851e assets/forcecraft/patchouli_books/book_of_mudora/en_us/entries/getting_started/upgrade_tome.json
-dfabec91f39b3fbd05994237303cd29393db36bd data/forcecraft/patchouli_books/book_of_mudora/book.json
+b8ae0a5406969e05f32c00eb32575e02601c6bde data/forcecraft/patchouli_books/book_of_mudora/book.json
