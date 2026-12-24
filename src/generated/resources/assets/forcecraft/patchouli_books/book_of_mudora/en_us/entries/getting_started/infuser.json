@@ -1,0 +1,22 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_infuser",
+  "name": "info.forcecraft.book.infuser.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.infuser.text"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "forcecraft:transmutation/infuser_from_enchanting_table",
+      "text": "info.forcecraft.book.infuser.recipe_text"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.infuser.text2",
+      "title": "info.forcecraft.book.infuser.title2"
+    }
+  ],
+  "sortnum": 4
+}

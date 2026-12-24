@@ -1,0 +1,17 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_ingot",
+  "name": "info.forcecraft.book.force_ingot.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_ingot.text"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "forcecraft:force_ingot_from_iron",
+      "recipe2": "forcecraft:force_ingot_from_gold"
+    }
+  ],
+  "sortnum": 1
+}

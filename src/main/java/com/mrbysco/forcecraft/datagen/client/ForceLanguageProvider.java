@@ -93,6 +93,7 @@ public class ForceLanguageProvider extends LanguageProvider {
 		addItem(ForceRegistry.SOUL_WAFER, "Soul Wafer");
 		addItem(ForceRegistry.RAW_BACON, "Raw Bacon");
 		addItem(ForceRegistry.COOKED_BACON, "Cooked Bacon");
+		addItem(ForceRegistry.BOOK_OF_MUDORA, "Book of Mudora");
 		addItem(ForceRegistry.UPGRADE_TOME, "Upgrade Tome");
 		addItem(ForceRegistry.EXPERIENCE_TOME, "Experience Tome");
 		addItem(ForceRegistry.FORTUNE_COOKIE, "Fortune Cookie");
@@ -490,6 +491,8 @@ public class ForceLanguageProvider extends LanguageProvider {
 		addAdvancement("upgrade_tome", "Room for Improvement", "Craft an Upgrade Tome");
 		addAdvancement("bane", "Bane of Undeadthropods", "Infuse a tool with Bane");
 		addAdvancement("tome_mastery", "Mastery", "Upgrade an Upgrade Tome to tier 7");
+
+		ForceGuideEntries.registerEntries(this::add);
 	}
 
 	private String getColorPrefix(@Nullable DyeColor dyeColor) {

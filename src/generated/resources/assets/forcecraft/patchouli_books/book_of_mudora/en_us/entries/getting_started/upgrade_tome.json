@@ -1,0 +1,17 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:upgrade_tome",
+  "name": "info.forcecraft.book.upgrade_tome.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.upgrade_tome.text"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "forcecraft:transmutation/upgrade_tome",
+      "text": "info.forcecraft.book.upgrade_tome.recipe_text"
+    }
+  ],
+  "sortnum": 5
+}

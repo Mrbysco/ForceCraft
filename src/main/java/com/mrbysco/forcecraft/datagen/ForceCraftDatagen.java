@@ -19,6 +19,7 @@ import com.mrbysco.forcecraft.world.feature.ForceFeatureKeys;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -49,5 +50,9 @@ public class ForceCraftDatagen {
 		event.createProvider(ForceRecipeProvider.Runner::new);
 		event.createProvider(ForceLootModifierProvider::new);
 		event.createProvider(ForceAdvancementsProvider::new);
+
+		if (ModList.get().isLoaded("patchouli")) {
+			event.createProvider(com.mrbysco.forcecraft.datagen.client.compat.PatchouliProvider::new);
+		}
 	}
 }

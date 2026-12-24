@@ -1,0 +1,21 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_engine",
+  "name": "info.forcecraft.book.force_engine.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_engine.text"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "forcecraft:force_engine",
+      "recipe2": "forcecraft:force_gear"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_engine.text2"
+    }
+  ],
+  "sortnum": 6
+}

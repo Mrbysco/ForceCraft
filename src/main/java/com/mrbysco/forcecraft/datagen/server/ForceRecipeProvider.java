@@ -722,6 +722,10 @@ public class ForceRecipeProvider extends RecipeProvider {
 				.unlockedBy("has_experience_tome", has(ForceRegistry.EXPERIENCE_TOME.get()))
 				.save(output, key("transmutation/upgrade_core"));
 
+		//Guide
+		TransmutationRecipeBuilder.transmutation(RecipeCategory.MISC, ForceRegistry.BOOK_OF_MUDORA, Items.BOOKSHELF)
+				.unlockedBy("has_bookshelf", has(Items.BOOKSHELF))
+				.save(output, key("transmutation/book_of_mudora"));
 	}
 
 	private void addInfuserRecipes() {

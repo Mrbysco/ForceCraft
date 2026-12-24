@@ -1,0 +1,12 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_log",
+  "name": "info.forcecraft.book.force_tree.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_tree.text"
+    }
+  ],
+  "sortnum": 3
+}

@@ -107,6 +107,7 @@ public class ForceModelProvider extends ModelProvider {
 		itemModels.generateFlatItem(ForceRegistry.RAW_BACON.get(), ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(ForceRegistry.COOKED_BACON.get(), ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(ForceRegistry.PILE_OF_GUNPOWDER.get(), ModelTemplates.FLAT_ITEM);
+		itemModels.generateFlatItem(ForceRegistry.BOOK_OF_MUDORA.get(), ModelTemplates.FLAT_ITEM);
 
 		itemModels.generateFlatItem(ForceRegistry.FORCE_ARROW.get(), ModelTemplates.FLAT_ITEM);
 		itemModels.generateFlatItem(ForceRegistry.FORCE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);

@@ -1,4 +1,4 @@
-// 26.1.2	2026-11-23T18:59:06.1374808	ForceCraft Recipes
+// 26.1.2	2026-12-24T02:30:50.6467387	ForceCraft Recipes
 aa43c1fe5e90eb41a5bc902b064e800a187ab9e3 data/forcecraft/advancement/recipes/building_blocks/force_brick_black.json
 7598ae751331f861a5b1257137a9d2db69579483 data/forcecraft/advancement/recipes/building_blocks/force_brick_black_slab.json
 179c9202b5d92a6648c92b9ea3bc18e8a9623ad5 data/forcecraft/advancement/recipes/building_blocks/force_brick_black_slab_from_force_brick_black_stonecutting.json
@@ -289,6 +289,7 @@ baf0679801b458f321394d6cc4eea1e1ee4f6f64 data/forcecraft/advancement/recipes/mis
 10f50638e53a2e984e1cf6ca5e07862e5c6c4b24 data/forcecraft/advancement/recipes/misc/mob_ingot_yellow_from_mob_ingot_yellow.json
 10acac99021cc3d7e93a9747b82f1f6214b22960 data/forcecraft/advancement/recipes/misc/mob_ingot_yellow_from_smelting_mob_chunk_yellow.json
 9eeab59b8167c3a53d0df3c531285c1b0910cd74 data/forcecraft/advancement/recipes/misc/rocs_feather.json
+a09a5f47a2d4dacb87bbd25721da1ed5f0270f69 data/forcecraft/advancement/recipes/misc/transmutation/book_of_mudora.json
 a3773d165d1f8374316b8f8053851b8ecfe5507e data/forcecraft/advancement/recipes/misc/transmutation/brown_to_red_mushroom.json
 6fd3dfa553e45e713a9b83f41de7cb475e1cfb28 data/forcecraft/advancement/recipes/misc/transmutation/dandelion_to_poppy.json
 8cdcc1541fd51cb879e099c10d4cb00c4d8ee2ab data/forcecraft/advancement/recipes/misc/transmutation/diamond_from_axe.json
@@ -713,6 +714,7 @@ f2bac11865e8aff048c1de73f1f5946acb054173 data/forcecraft/recipe/rocs_feather.jso
 f57575c2eb656dc78ac893d6762eac38b28364dc data/forcecraft/recipe/soul_wafer.json
 07ee5fed81346cc489310cd68ab93453f2aeb06a data/forcecraft/recipe/super_bomb.json
 2eeca7faf6e56cae7001586a0a96989cfda60a4a data/forcecraft/recipe/transmutation/beef_to_porkchop.json
+492123f196bb8c76bd9d51a7a1ff98ceeee8b5eb data/forcecraft/recipe/transmutation/book_of_mudora.json
 e0211d857c488df1fed2f858bbed2fe8184e8b29 data/forcecraft/recipe/transmutation/brown_to_red_mushroom.json
 7a2e023020d568bb3df87a0572e83cf375b86337 data/forcecraft/recipe/transmutation/chicken_to_beef.json
 605f55a50ee9a07362d91a88bed83fe70951762e data/forcecraft/recipe/transmutation/cooked_beef_to_porkchop.json

@@ -18,6 +18,7 @@ import com.mrbysco.forcecraft.item.BombItem;
 import com.mrbysco.forcecraft.item.ExperienceTomeItem;
 import com.mrbysco.forcecraft.item.ForceArrowItem;
 import com.mrbysco.forcecraft.item.ForceBeltItem;
+import com.mrbysco.forcecraft.item.ForceBookItem;
 import com.mrbysco.forcecraft.item.ForcePackItem;
 import com.mrbysco.forcecraft.item.FortuneItem;
 import com.mrbysco.forcecraft.item.MobChunkItem;
@@ -325,6 +326,7 @@ public class ForceRegistry {
 	public static final DeferredItem<Item> SUPER_BOMB = ITEMS.registerItem("super_bomb", (properties) -> new BombItem(properties, true));
 	public static final DeferredItem<Item> RAW_BACON = ITEMS.registerSimpleItem("raw_bacon", (properties) -> properties.food(ForceFoods.BACON));
 	public static final DeferredItem<Item> COOKED_BACON = ITEMS.registerSimpleItem("cooked_bacon", (properties) -> properties.food(ForceFoods.COOKED_BACON));
+	public static final DeferredItem<Item> BOOK_OF_MUDORA = ITEMS.registerItem("book_of_mudora", ForceBookItem::new, (properties) -> properties.stacksTo(1).rarity(Rarity.RARE));
 
 	// Mob Chunks
 	private static final Map<DyeColor, DeferredItem<Item>> MOB_CHUNKS = new HashMap<>();

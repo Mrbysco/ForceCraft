@@ -1,0 +1,12 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_gem",
+  "name": "info.forcecraft.book.force_gem.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_gem.text"
+    }
+  ],
+  "sortnum": 0
+}

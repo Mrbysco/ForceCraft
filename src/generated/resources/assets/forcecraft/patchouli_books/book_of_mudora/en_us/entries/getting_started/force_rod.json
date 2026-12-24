@@ -1,0 +1,21 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_rod",
+  "name": "info.forcecraft.book.force_rod.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_rod.text"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_rod.text2"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_rod.text3",
+      "title": "info.forcecraft.book.force_rod.text3.title"
+    }
+  ],
+  "sortnum": 2
+}

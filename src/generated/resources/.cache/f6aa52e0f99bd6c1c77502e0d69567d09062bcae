@@ -1,4 +1,4 @@
-// 26.1.2	2026-11-08T01:43:01.2422105	Model Definitions - forcecraft
+// 26.1.2	2026-12-24T00:58:18.2303129	Model Definitions - forcecraft
 f3d4efc950e3905de57ae7440fb1d5fbd49edbb0 assets/forcecraft/blockstates/bane_torch.json
 1bb22a6415eb79f339382c2f95ec0c23f70afe23 assets/forcecraft/blockstates/camo_torch.json
 76bd2dbcbce69e7d8f85ba70103b57ca2cfa6363 assets/forcecraft/blockstates/deepslate_power_ore.json
@@ -152,6 +152,7 @@ cccbb0b4c1f61928ca5d2d06b9dc913b4d6ab82e assets/forcecraft/blockstates/wall_heal
 61d27a012f2c7a30cfb3e6c508dd4bcf631625a8 assets/forcecraft/blockstates/wall_time_torch.json
 1a4ce8555687b728c2368ce03e4787139ae4e1a0 assets/forcecraft/items/bane_torch.json
 965200ed95d3303a2abe5c61fa11146c5556ef59 assets/forcecraft/items/bomb.json
+e1b4d082ac8ed8ca75bcf3b7703fa1cc8b0a18b7 assets/forcecraft/items/book_of_mudora.json
 9fb38dfab5a7af81073a28db885c951fb5bc4c4a assets/forcecraft/items/camo_torch.json
 c4b34c36d6b0b3b1d898cb89ba95a3ffb029a668 assets/forcecraft/items/claw.json
 bc7385a24134a9e97c28103594064e37ae2eb2e7 assets/forcecraft/items/cooked_bacon.json
@@ -648,6 +649,7 @@ dd630c1d969265b3665b865e6079e83bae3112c1 assets/forcecraft/models/block/wall_hea
 ffd314d922e09b1fa2be1e24573883b40535a89e assets/forcecraft/models/block/wall_heat_torch.json
 b650d15a55ab5323b5a02b5cf8429eff73ed1020 assets/forcecraft/models/block/wall_time_torch.json
 27daa381e1bcfac9442866a49e54bae7d1194269 assets/forcecraft/models/item/bane_torch.json
+c18e1943a05844dfe335266489d73616645bb257 assets/forcecraft/models/item/book_of_mudora.json
 51e14465425a2e84a7391b7fa2a15eb0fa36ee98 assets/forcecraft/models/item/camo_torch.json
 eb3d9618db1341f63383e6623f494c683643aeb6 assets/forcecraft/models/item/claw.json
 faabad552396878d9267a1e15a6c5b9b911e250c assets/forcecraft/models/item/cooked_bacon.json

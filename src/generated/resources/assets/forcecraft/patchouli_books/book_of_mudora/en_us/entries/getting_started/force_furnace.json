@@ -1,0 +1,21 @@
+{
+  "category": "forcecraft:getting_started",
+  "icon": "forcecraft:force_furnace",
+  "name": "info.forcecraft.book.force_furnace.entry.name",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_furnace.text"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "forcecraft:force_furnace",
+      "text": "info.forcecraft.book.force_furnace.recipe_text"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "info.forcecraft.book.force_engine.text2"
+    }
+  ],
+  "sortnum": 7
+}

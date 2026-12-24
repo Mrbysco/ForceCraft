@@ -1,0 +1,16 @@
+{
+  "advancements_tab": "forcecraft:root",
+  "book_texture": "forcecraft:textures/gui/book.png",
+  "creative_tab": "forcecraft:tab",
+  "dont_generate_book": true,
+  "filler_texture": "forcecraft:textures/gui/page_filler.png",
+  "i18n": true,
+  "landing_text": "info.forcecraft.book.landing",
+  "macros": {
+    "$(item)": "$(#b89232)"
+  },
+  "name": "item.forcecraft.book.name",
+  "show_progress": false,
+  "subtitle": "info.forcecraft.book.subtitle",
+  "use_resource_pack": true
+}
