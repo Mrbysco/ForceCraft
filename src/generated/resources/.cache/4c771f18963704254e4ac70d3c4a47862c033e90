@@ -1,4 +1,4 @@
-// 26.1.2	2026-12-24T03:07:10.2829527	Tags for minecraft:item mod id forcecraft
+// 26.1.2	2026-12-31T16:40:30.6461109	Tags for minecraft:item mod id forcecraft
 53afa95f4f2972f61ad4870a14ffdad392433608 data/c/tags/item/foods/cooked_meat.json
 6cc43bad0136bf877c33d3a7fbfa7a72d605f505 data/c/tags/item/foods/raw_meat.json
 2f7b4fb094424fa29999b6f6ca70d1d406fdbc82 data/c/tags/item/gears.json
@@ -65,6 +65,7 @@ e05efd811922fbbe385b35f046fa78667f037490 data/minecraft/tags/item/enchantable/bo
 cbb3b3f93d5cd291063d5fa986fd0cdd31ee85ad data/minecraft/tags/item/enchantable/melee_weapon.json
 1e2e5909e634791e65a4212ac42294ba0ec06dd2 data/minecraft/tags/item/enchantable/mining.json
 cbb3b3f93d5cd291063d5fa986fd0cdd31ee85ad data/minecraft/tags/item/enchantable/mining_loot.json
+4a98efb5348a415ae8088d3a9de590315e7c44f8 data/minecraft/tags/item/fence_gates.json
 fc65e3ffc7e6b13b468b8c65cde171609867ca78 data/minecraft/tags/item/foot_armor.json
 1ea44eed5d9e9b3aa140bb9ec0ad3add03c918d8 data/minecraft/tags/item/hanging_signs.json
 937548fd28bc68befd2d0b888fa0e207ff481aa5 data/minecraft/tags/item/head_armor.json
