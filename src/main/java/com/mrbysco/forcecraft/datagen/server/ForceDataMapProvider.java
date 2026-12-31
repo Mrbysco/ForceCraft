@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
+import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 
 import java.util.List;
@@ -125,9 +126,14 @@ public class ForceDataMapProvider extends DataMapProvider {
 		mobColors.add(EntityType.POLAR_BEAR.builtInRegistryHolder(), DyeColor.WHITE, false);
 		mobColors.add(EntityType.GOAT.builtInRegistryHolder(), DyeColor.WHITE, false);
 
+		furnaceFuel(ForceRegistry.GOLDEN_POWER_SOURCE.asItem(), 2000);
 	}
 
 	public void compostables(Item item, float chance) {
 		this.builder(NeoForgeDataMaps.COMPOSTABLES).add(BuiltInRegistries.ITEM.getKey(item), new Compostable(chance), false);
+	}
+
+	public void furnaceFuel(Item item, int fuelAmount) {
+		this.builder(NeoForgeDataMaps.FURNACE_FUELS).add(BuiltInRegistries.ITEM.getKey(item), new FurnaceFuel(fuelAmount), false);
 	}
 }
