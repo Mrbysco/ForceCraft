@@ -1,2 +1,2 @@
-* Fix title showing as "Air" instead of "Book of Mudora"
-* Add missing "c:gears/force" item tag for the Force Gear
+* Fix Golden Power Source not working as a furnace fuel
+* Fix Force Fence Gate not being tagged as a fence gate
