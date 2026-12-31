@@ -46,6 +46,7 @@ public class ForceItemTagsProvider extends ItemTagsProvider {
 		this.tag(ItemTags.WOODEN_BUTTONS).add(ForceRegistry.FORCE_PLANKS.getButton().asItem());
 		this.tag(ItemTags.WOODEN_DOORS).add(ForceRegistry.FORCE_PLANKS.getDoor().asItem());
 		this.tag(ItemTags.WOODEN_FENCES).add(ForceRegistry.FORCE_PLANKS.getFence().asItem());
+		this.tag(ItemTags.FENCE_GATES).add(ForceRegistry.FORCE_PLANKS.getFenceGate().asItem());
 		this.tag(ItemTags.WOODEN_PRESSURE_PLATES).add(ForceRegistry.FORCE_PLANKS.getPressurePlate().asItem());
 		this.tag(ItemTags.WOODEN_SLABS).add(ForceRegistry.FORCE_PLANKS.getSlab().asItem());
 		this.tag(ItemTags.WOODEN_STAIRS).add(ForceRegistry.FORCE_PLANKS.getStairs().asItem());
